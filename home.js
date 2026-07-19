@@ -22,3 +22,47 @@ themeSwitch.addEventListener("click", () =>{
         disableDarkmode()
     }
 })
+
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach(item => {
+    const question = item.querySelector(".question");
+
+    question.addEventListener("click", () => {
+
+        item.classList.toggle("active");
+
+        const icon = item.querySelector(".icon");
+
+        if (item.classList.contains("active")) {
+            icon.textContent = "−";
+        } else {
+            icon.textContent = "+";
+        }
+    });
+});
+
+/*const questions = document.querySelectorAll(".question");
+questions.forEach(question => {
+    question.addEventListener("click", () => {
+        const current = question.parentElement;
+        const answer = current.querySelector(".answer");
+        const icon = current.querySelector(".icon");
+
+        document.querySelectorAll(".faq-item").forEach(item => {
+            if(item !== current){
+                item.querySelector(".answer").style.maxHeight = null;
+                item.querySelector(".icon").textContent = "+";
+            }
+        });
+
+        if(answer.style.maxHeight){
+            answer.style.maxHeight = null;
+            icon.textCOntent = "+";
+        }
+        else{
+            answer.style.maxHeight = answer.scrollHeight + "px";
+            icon.textContent = "-";
+        }
+    });
+});*/
