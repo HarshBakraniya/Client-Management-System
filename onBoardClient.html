@@ -1,0 +1,71 @@
+<div class="modal-overlay" id="onboard-modal">
+  <div class="modal-box">
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="header-title-wrapper">
+        <span class="header-icon">🏢</span>
+        <h3>Onboard Account Directory</h3>
+      </div>
+      <button class="close-btn" id="close-modal">&times;</button>
+    </div>
+    
+    <!-- Form Content -->
+    <form id="onboard-form">
+      <!-- Row 1: Client Name -->
+      <div class="form-group">
+        <label>CLIENT NAME</label>
+        <input type="text" id="client-name" placeholder="e.g. Nebula Systems" required>
+      </div>
+
+      <!-- Row 2: Industry Segment -->
+      <div class="form-group">
+        <label>INDUSTRY SEGMENT</label>
+        <input type="text" id="industry" placeholder="e.g. Cloud Security & DevOps">
+      </div>
+
+      <!-- Row 3: Website & Primary Email -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>WEBSITE</label>
+          <input type="text" placeholder="e.g. nebula.io">
+        </div>
+        <div class="form-group">
+          <label>PRIMARY EMAIL</label>
+          <input type="text" placeholder="e.g. ops@nebula.io">
+        </div>
+      </div>
+
+      <!-- Row 4: Contact Phone & VAT/Tax Identifier -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>CONTACT PHONE</label>
+          <input type="text" placeholder="e.g. +1 (555) 234-5678">
+        </div>
+        <div class="form-group">
+          <label>VAT / TAX IDENTIFIER</label>
+          <input type="text" placeholder="e.g. TX-45210-C">
+        </div>
+      </div>
+
+      <!-- Row 5: Contract Value & Account Tier -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>CONTRACT VALUE</label>
+          <input type="number" value="50000">
+        </div>
+        <div class="form-group">
+          <label>ACCOUNT TIER</label>
+          <div class="select-wrapper">
+            <select>
+              <option selected>Standard Account</option>
+              <option>VIP Partner</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn">Onboard Account</button>
+    </form>
+  </div>
+</div>
