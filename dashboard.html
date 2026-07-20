@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Page</title>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!--Navigation Bar-->
+        <header class="top-nav">
+            <div class="search-box">
+                <span class="search-icon"></span>
+                <input type="text" placeholder="Command + K to search">
+            </div>
+            <div class="actions">
+                <button class="nav-icon-btn">1</button>
+                 <button class="nav-icon-btn">2</button>
+                  <button class="nav-icon-btn">3</button>
+                  <div class="user-profile">
+                    <div class="user-info">
+                        <span class="user-name">Sumit Verma</span>
+                        <span class="user-role">ADMIN</span>
+                    </div>
+                    <img src="#" alt="Sumit Verma" class="user-avatar">
+                  </div>
+            </div>
+        </header>
+
+        <!--Page Header-->
+        <div class="page-header">
+            <div>
+                <h1>Enterprise Overview</h1>
+                <p>Welcome back, Sumit. Here is your enterprise pipeline performance summary.</p>
+            </div>
+            <div class="header-buttons">
+                <button class="btn-primary" id="open-client-modal">Add Client</button>
+                <button class="btn-secondary">New Project</button>
+            </div>
+        </div>
+
+        <!--Start Grid-->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">TOTAL REVENUE</span>
+                    <span class="stat-icon1">💲</span>
+                </div>
+                <div class="stat-value">$489,500</div>
+                <div class="stat-positive">↗ +14.2% from Q2</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">ACTIVE CLIENTS</span>
+                    <span class="stat-icon2">👥</span>
+                </div>
+                <div class="stat-value">5</div>
+                <div class="stat-footer">9 added this month</div>
+            </div>
+
+            <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-title">ACTIVE PROJECTS</span>
+        <span class="stat-icon3">📁</span>
+      </div>
+      <div class="stat-value">3</div>
+      <div class="stat-footer">5 overall tracked</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-title">OUTSTANDING BILLING</span>
+        <span class="stat-icon4">✨</span>
+      </div>
+      <div class="stat-value">$13,100</div>
+      <div class="stat-warning">3 invoices overdue</div>
+    </div>
+        </section>
+
+        <!-- Main Content Grid -->
+  <div class="content-grid">
+    <!-- Revenue Timeline Chart Card -->
+    <div class="card revenue-card">
+      <div class="card-header-flex">
+        <div>
+          <h3>Revenue Timeline</h3>
+          <p class="card-subtitle">Dynamic trajectory matching contract values</p>
+        </div>
+        <span class="badge">Monthly Performance</span>
+      </div>
+
+      <!-- Visual Graph Mockup -->
+      <div class="chart-container">
+        <svg class="line-chart" viewBox="0 0 600 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <path class="chart-area" d="M 0,160 Q 120,135 240,110 T 480,60 T 600,40 L 600,200 L 0,200 Z" fill="url(#chartGradient)"></path>
+          <path class="chart-line" d="M 0,160 Q 120,135 240,110 T 480,60 T 600,40" fill="none" stroke="#4f46e5" stroke-width="3"></path>
+
+          <!-- Data Points -->
+          <circle cx="0" cy="160" r="5" fill="white" stroke="#4f46e5" stroke-width="3"></circle>
+          <circle cx="120" cy="135" r="5" fill="white" stroke="#4f46e5" stroke-width="3"></circle>
+          <circle cx="240" cy="110" r="5" fill="white" stroke="#4f46e5" stroke-width="3"></circle>
+          <circle cx="360" cy="85" r="5" fill="white" stroke="#4f46e5" stroke-width="3"></circle>
+          <circle cx="480" cy="60" r="5" fill="white" stroke="#4f46e5" stroke-width="3"></circle>
+          <circle cx="600" cy="40" r="5" fill="white" stroke="#4f46e5" stroke-width="3"></circle>
+        </svg>
+    </div>
+
+    <div class="chart-labels">
+        <span>MAY: $120K</span>
+        <span>JUN: $185K</span>
+        <span>JUL: $240K</span>
+        <span>AUG: $310K</span>
+        <span>SEP: $380K</span>
+        <span class="highlight-label">OCT: $749,400</span>
+      </div>
+    </div>
+
+    <!-- Customer Analytics Hub Card -->
+    <div class="card analytics-card">
+      <div class="card-header-flex">
+        <div class="analytics-title-group">
+          <h3>Customer Analytics Hub</h3>
+          <p class="card-subtitle">Multi-chart progression and pipeline views</p>
+        </div>
+        <button class="action-btn" title="Deep Dive">↗ Deep Dive</button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="analytics-tabs">
+        <button class="tab active">Completion</button>
+        <button class="tab">Sectors</button>
+        <button class="tab">Revenue</button>
+        <button class="tab">Profiles</button>
+      </div>
+
+      <!-- Dropdown selector -->
+      <div class="dropdown-selector">
+        <span>Nebula Systems</span>
+        <span>⌄</span>
+      </div>
+
+      <!-- Nested Client Item Card -->
+      <div class="client-detail-box">
+        <div class="client-detail-header">
+          <div>
+            <div class="client-name-row">
+              <strong>Nebula Systems</strong>
+              <span class="vip-badge">VIP</span>
+            </div>
+            <span class="client-category">Deep Tech & Aerospace</span>
+          </div>
+        </div>
+        
+        <div class="progress-stats-row">
+          <div class="circular-progress">
+            <span>75%</span>
+          </div>
+          <div class="progress-info">
+            <span class="info-label">VALUE</span>
+            <span class="info-value">$142,500</span>
+            <span class="info-sub">contact@nebula.io</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="view-all-btn">View All CRM Clients →</button>
+    </div>
+  </div>
+    
+
+
+
+
+
+  <div class="modal-overlay" id="client-modal" style="display: none;">
+  <div class="modal-box">
+    <!-- Modal content goes here -->
+  </div>
+</div>
+
+<div class="page-wrapper">
+  <!-- Component 1: Active Client Projects Table Card -->
+  <div class="card projects-table-card">
+    <div class="card-header-flex">
+      <div>
+        <h3>Active Client Projects</h3>
+        <p class="card-subtitle">High value engagement delivery status</p>
+      </div>
+      <button class="btn-primary" id="open-project-modal">+ New Project</button>
+    </div>
+
+    <!-- Projects Table -->
+    <div class="table-responsive">
+      <table class="projects-table">
+        <thead>
+          <tr>
+            <th>PROJECT NAME</th>
+            <th>CLIENT</th>
+            <th>DELIVERY PROGRESS</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">alpha</td>
+            <td>Syncware</td>
+            <td>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 10%;"></div>
+              </div>
+              <span class="progress-text">10%</span>
+            </td>
+            <td><span class="status-badge pending">Pending</span></td>
+          </tr>
+          <tr class="table-row-highlight">
+            <td class="font-bold">gdrfe</td>
+            <td>Lumina Creative</td>
+            <td>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 10%;"></div>
+              </div>
+              <span class="progress-text">10%</span>
+            </td>
+            <td><span class="status-badge completed">Completed</span></td>
+          </tr>
+          <tr>
+            <td class="font-bold">CRM Integration</td>
+            <td>Nebula Systems</td>
+            <td>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 85%;"></div>
+              </div>
+              <span class="progress-text">85%</span>
+            </td>
+            <td><span class="status-badge active">Active</span></td>
+          </tr>
+          <tr>
+            <td class="font-bold">Brand Motion Identity</td>
+            <td>Lumina Creative</td>
+            <td>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 40%;"></div>
+              </div>
+              <span class="progress-text">40%</span>
+            </td>
+            <td><span class="status-badge active">Active</span></td>
+          </tr>
+          <tr>
+            <td class="font-bold">Global Logistics API</td>
+            <td>Apex Global</td>
+            <td>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 100%;"></div>
+              </div>
+              <span class="progress-text">100%</span>
+            </td>
+            <td><span class="status-badge completed">Completed</span></td>
+          </tr>
+          <tr>
+            <td class="font-bold">Enterprise Refresh</td>
+            <td>Syncware</td>
+            <td>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 15%;"></div>
+              </div>
+              <span class="progress-text">15%</span>
+            </td>
+            <td><span class="status-badge active">Active</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Component 2: Compact Footer Bar -->
+  <footer class="compact-footer">
+    <p>&copy; 2024 Colvio Enterprise CRM. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Security</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
