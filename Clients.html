@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Accounts Dashboard</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#F8F9FC] text-slate-800 font-sans flex flex-col justify-between">
+
+  <div>
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-100 px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-3 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg w-72 text-sm text-slate-400">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+        <span>Command + K to search...</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full relative">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+        </button>
+        <button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full">
+          <i data-lucide="help-circle" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center space-x-3 pl-2 border-l border-slate-200">
+          <div class="text-right">
+            <p class="text-sm font-semibold text-slate-900 leading-none">Alex Rivera</p>
+            <p class="text-xs text-slate-400 mt-1">ADMIN</p>
+          </div>
+          <div class="w-9 h-9 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-600">
+            AR
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-8 py-8 w-full">
+      
+      <!-- Page Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+        <div>
+          <h1 class="text-3xl font-bold text-slate-900 tracking-tight">Client Accounts</h1>
+          <p class="text-sm text-slate-500 mt-1">Enterprise database directory and health metrics monitoring.</p>
+        </div>
+        <button class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-xl shadow-sm flex items-center space-x-2 transition-all">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Onboard Client</span>
+        </button>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+        <div class="relative w-full md:w-96">
+          <i data-lucide="search" class="absolute left-4 top-3.5 w-4 h-4 text-slate-400"></i>
+          <input 
+            type="text" 
+            id="searchInput"
+            placeholder="Filter by account name, vertical or technology..."
+            oninput="handleSearch()"
+            class="w-full bg-white border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all shadow-sm"
+          />
+        </div>
+        
+        <div class="flex items-center space-x-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0" id="filterButtons">
+          <button onclick="setFilter('All Accounts', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap bg-indigo-600 text-white shadow-sm">All Accounts</button>
+          <button onclick="setFilter('VIP Partners', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">VIP Partners</button>
+          <button onclick="setFilter('Standard Accounts', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Standard Accounts</button>
+        </div>
+      </div>
+
+      <!-- Account Cards Grid -->
+      <div id="accountsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered via JS -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-8 py-6 w-full flex items-center justify-between text-xs text-slate-400 border-t border-slate-100">
+    <p>© 2026 Colvis Enterprise CRM. All rights reserved.</p>
+    <div class="flex space-x-6">
+      <a href="#" class="hover:underline">Privacy Policy</a>
+      <a href="#" class="hover:underline">Terms of Service</a>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Drawer Container -->
+  <div id="drawerContainer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-slate-900/30 backdrop-blur-sm transition-opacity" onclick="closeDrawer()"></div>
+
+    <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+        
+        <div>
+          <!-- Drawer Header -->
+          <div class="p-6 border-b border-slate-100 flex items-start justify-between">
+            <div>
+              <span id="drawerTier" class="text-[10px] font-bold text-slate-400 tracking-wider"></span>
+              <h2 id="drawerName" class="text-xl font-bold text-slate-900 mt-1"></h2>
+              <p id="drawerVertical" class="text-xs text-slate-500"></p>
+            </div>
+            <button onclick="closeDrawer()" class="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-50">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Drawer Body Content -->
+          <div class="p-6 space-y-6 overflow-y-auto max-h-[calc(100vh-140px)]">
+            
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <p class="text-[10px] font-bold text-slate-400 tracking-wider">ANNUAL CONTRACT</p>
+                <p id="drawerAnnualContract" class="text-lg font-bold text-slate-900 mt-1"></p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <p class="text-[10px] font-bold text-slate-400 tracking-wider">HEALTH INDEX</p>
+                <p id="drawerHealthScore" class="text-lg font-bold text-teal-600 mt-1"></p>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold text-slate-400 tracking-wider mb-3">PRIMARY CONTACT</h4>
+              <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+                <div class="flex items-center space-x-3 text-slate-600">
+                  <i data-lucide="mail" class="w-4 h-4 text-slate-400"></i>
+                  <span id="drawerEmail"></span>
+                </div>
+                <div class="flex items-center space-x-3 text-slate-600">
+                  <i data-lucide="phone" class="w-4 h-4 text-slate-400"></i>
+                  <span id="drawerPhone"></span>
+                </div>
+                <div class="flex items-center space-x-3 text-slate-600">
+                  <i data-lucide="file-text" class="w-4 h-4 text-slate-400"></i>
+                  <span id="drawerVat"></span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="text-xs font-bold text-slate-400 tracking-wider">STAGE PROGRESSION</h4>
+                <span id="drawerStagePercent" class="text-xs font-semibold text-slate-900"></span>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="flex justify-between text-sm font-medium text-slate-800 mb-2">
+                  <span id="drawerStageLabel"></span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div id="drawerStageBar" class="bg-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold text-slate-400 tracking-wider mb-3">LINKED ACCOUNTS & PROJECTS</h4>
+              <div id="drawerProjects" class="space-y-3">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="p-6 border-t border-slate-100 bg-white">
+          <button onclick="closeDrawer()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-xl transition-all shadow-sm flex items-center justify-center space-x-2">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>View Full Profile</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    const accountsData = [
+      {
+        id: 1,
+        name: 'Nebula Systems',
+        vertical: 'Deep Tech & Aerospace',
+        tier: 'VIP',
+        healthStatus: 'Account Active',
+        healthScore: 94,
+        contractRevenue: '$142,500',
+        projectsActive: '6 Active',
+        annualContract: '$142,500',
+        primaryContact: {
+          email: 'contact@nebula.io',
+          phone: '+1 (555) 234-5678',
+          vat: 'VAT ID: TX-88229-8'
+        },
+        stageProgression: {
+          label: 'Onboarding to Scale',
+          percentage: 75
+        },
+        linkedProjects: [
+          { name: 'CRM Integration', status: 'Active', detail: '85%' }
+        ]
+      },
+      {
+        id: 2,
+        name: 'Lumina Creative',
+        vertical: 'Design & Motion Graphics',
+        tier: 'STANDARD',
+        healthStatus: 'Account Active',
+        healthScore: 68,
+        contractRevenue: '$45,200',
+        projectsActive: '3 Active',
+        annualContract: '$45,200',
+        primaryContact: {
+          email: 'hello@lumina.design',
+          phone: '+1 (555) 876-5432',
+          vat: 'VAT ID: TX-44021-A'
+        },
+        stageProgression: {
+          label: 'Contract to Growth',
+          percentage: 30
+        },
+        linkedProjects: [
+          { name: 'gdir.io', status: 'Completed', detail: '100%' },
+          { name: 'Brand Motion Identity', status: 'Active', detail: '48%' }
+        ]
+      },
+      {
+        id: 3,
+        name: 'Apex Global',
+        vertical: 'Logistics & Supply Chain',
+        tier: 'VIP',
+        healthStatus: 'Account Active',
+        healthScore: 98,
+        contractRevenue: '$289,000',
+        projectsActive: '12 Active',
+        annualContract: '$289,000',
+        primaryContact: {
+          email: 'ops@apexglobal.com',
+          phone: '+1 (555) 345-6789',
+          vat: 'VAT ID: TX-99120-C'
+        },
+        stageProgression: {
+          label: 'Global Deployment',
+          percentage: 90
+        },
+        linkedProjects: [
+          { name: 'Supply Fleet Tracking', status: 'Active', detail: '90%' }
+        ]
+      },
+      {
+        id: 4,
+        name: 'Syncware',
+        vertical: 'SaaS & Productivity Tools',
+        tier: 'STANDARD',
+        healthStatus: 'Account Active',
+        healthScore: 82,
+        contractRevenue: '$12,800',
+        projectsActive: '2 Active',
+        annualContract: '$12,800',
+        primaryContact: {
+          email: 'support@syncware.io',
+          phone: '+1 (555) 432-1098',
+          vat: 'VAT ID: TX-11234-B'
+        },
+        stageProgression: {
+          label: 'Initial Deployment',
+          percentage: 50
+        },
+        linkedProjects: [
+          { name: 'API Sync Module', status: 'Active', detail: '50%' }
+        ]
+      }
+    ];
+
+    let currentFilter = 'All Accounts';
+    let searchQuery = '';
+
+    function renderAccounts() {
+      const grid = document.getElementById('accountsGrid');
+      grid.innerHTML = '';
+
+      const filtered = accountsData.filter(account => {
+        const matchesSearch = account.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              account.vertical.toLowerCase().includes(searchQuery.toLowerCase());
+        if (currentFilter === 'VIP Partners') return matchesSearch && account.tier === 'VIP';
+        if (currentFilter === 'Standard Accounts') return matchesSearch && account.tier === 'STANDARD';
+        return matchesSearch;
+      });
+
+      filtered.forEach(account => {
+        const card = document.createElement('div');
+        card.className = "bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group relative overflow-hidden";
+        card.onclick = () => openDrawer(account.id);
+        
+        const tierBadgeClass = account.tier === 'VIP' 
+          ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' 
+          : 'bg-slate-100 text-slate-600';
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between mb-1">
+              <h3 class="font-semibold text-slate-900 text-lg group-hover:text-indigo-600 transition-colors">${account.name}</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wide ${tierBadgeClass}">${account.tier}</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-6">${account.vertical}</p>
+
+            <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 flex items-center justify-between mb-6">
+              <div>
+                <p class="text-[10px] font-bold text-slate-400 tracking-wider mb-1">HEALTH STATUS</p>
+                <p class="text-xs font-semibold text-slate-900">${account.healthStatus}</p>
+              </div>
+              <div class="relative w-12 h-12 flex items-center justify-center">
+                <svg class="w-12 h-12 transform -rotate-90">
+                  <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="3" class="text-slate-200 fill-none" />
+                  <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="3" 
+                    stroke-dasharray="125.6" 
+                    stroke-dashoffset="${125.6 - (125.6 * account.healthScore) / 100}" 
+                    class="text-teal-600 fill-none" />
+                </svg>
+                <span class="absolute text-xs font-bold text-slate-900">${account.healthScore}%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div>
+              <p class="text-slate-400 text-[10px]">Contract Revenue</p>
+              <p class="font-semibold text-slate-900 mt-0.5">${account.contractRevenue}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-slate-400 text-[10px]">Projects</p>
+              <p class="font-semibold text-slate-900 mt-0.5">${account.projectsActive}</p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setFilter(filterName, btnElement) {
+      currentFilter = filterName;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:bg-slate-50";
+      });
+      btnElement.className = "filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap bg-indigo-600 text-white shadow-sm";
+      renderAccounts();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById('searchInput').value;
+      renderAccounts();
+    }
+
+    function openDrawer(id) {
+      const client = accountsData.find(item => item.id === id);
+      if (!client) return;
+
+      document.getElementById('drawerTier').innerText = `${client.tier} TIER`;
+      document.getElementById('drawerName').innerText = client.name;
+      document.getElementById('drawerVertical').innerText = client.vertical;
+      document.getElementById('drawerAnnualContract').innerText = client.annualContract;
+      document.getElementById('drawerHealthScore').innerText = `${client.healthScore}%`;
+      document.getElementById('drawerEmail').innerText = client.primaryContact.email;
+      document.getElementById('drawerPhone').innerText = client.primaryContact.phone;
+      document.getElementById('drawerVat').innerText = client.primaryContact.vat;
+      document.getElementById('drawerStageLabel').innerText = client.stageProgression.label;
+      document.getElementById('drawerStagePercent').innerText = `${client.stageProgression.percentage}%`;
+      document.getElementById('drawerStageBar').style.width = `${client.stageProgression.percentage}%`;
+
+      const projectsContainer = document.getElementById('drawerProjects');
+      projectsContainer.innerHTML = '';
+      client.linkedProjects.forEach(proj => {
+        const div = document.createElement('div');
+        div.className = "bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between";
+        div.innerHTML = `
+          <div>
+            <p class="text-sm font-semibold text-slate-900">${proj.name}</p>
+            <p class="text-xs text-slate-500 mt-0.5">Status: ${proj.status}</p>
+          </div>
+          <span class="text-sm font-bold text-indigo-600">${proj.detail}</span>
+        `;
+        projectsContainer.appendChild(div);
+      });
+
+      document.getElementById('drawerContainer').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerContainer').classList.add('hidden');
+    }
+
+    // Initial render
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAccounts();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
