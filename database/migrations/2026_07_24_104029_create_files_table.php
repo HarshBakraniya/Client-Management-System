@@ -6,20 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('files', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('client_id')->constrained('clients')->onDelete('cascade');
+            $table->foreignId('project_id')->nullable()->constrained('projects')->onDelete('cascade');
+            $table->string('filename');
+            $table->string('original_name');
+            $table->enum('category', ['design', 'contract', 'invoice', 'other'])->default('other');
+            $table->integer('size');
+            $table->foreignId('uploaded_by')->constrained('users')->onDelete('cascade');
+            $table->timestamp('created_at')->useCurrent();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('files');

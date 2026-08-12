@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Client extends Model
 {
     protected $fillable = [
+        'user_id',
         'name',
         'company',
         'email',
@@ -51,4 +52,9 @@ class Client extends Model
         return $this->hasMany(Notification::class, 'recipient_id')
                     ->where('recipient_type', 'client');
     }
+
+    public function owner()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }    
 }

@@ -30,4 +30,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(ProjectUpdate::class, 'posted_by');
     }
+
+    public function clients()
+    {
+        return $this->hasMany(Client::class);
+    }
 }

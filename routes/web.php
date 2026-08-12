@@ -9,3 +9,9 @@ Route::get('/', function () {
 Route::get('/home', function () {
     return view('home');
 });
+
+Route::get('/admin', function () {
+    return view('layouts.app');
+});
+
+Route::view('/dashboard','dashboard');

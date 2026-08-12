@@ -6,20 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('magic_links', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('client_id')->constrained('clients')->onDelete('cascade');
+            $table->string('token')->unique();
+            $table->dateTime('expires_at');
+            $table->boolean('used')->default(false);
+            $table->timestamp('created_at')->useCurrent();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('magic_links');

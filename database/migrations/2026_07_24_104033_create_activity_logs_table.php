@@ -6,22 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('activity_logs', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->enum('actor_type', ['admin', 'client']);
+            $table->integer('actor_id');
+            $table->string('action');
+            $table->string('entity_type')->nullable();
+            $table->integer('entity_id')->nullable();
+            $table->ipAddress('ip_address')->nullable();
+            $table->timestamp('created_at')->useCurrent();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('activity_logs');
     }
 };
+
