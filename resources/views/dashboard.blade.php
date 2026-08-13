@@ -1,20 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Clavio — Dashboard</title>
-    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
-    <script src="https://cdn.tailwindcss.com"></script> 
-</head>
-<body class="p-8">
-
-    <div class="flex justify-between items-center mb-4">
-        <span class="font-bold">Welcome, {{ auth()->user()->name }}</span>
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button class="bg-gray-900 text-white px-4 py-2 rounded text-sm">Logout</button>
-        </form>
-    </div>
+@extends('layouts.admin')
+@section('title','Dashboard')
+@section('content')
 
     <div class="space-y-8 animate-fade-in">
       <!-- Header Banner -->
@@ -157,5 +143,4 @@
         </div>
       </div>
     </div>
-</body>
-</html>
+@endsection
