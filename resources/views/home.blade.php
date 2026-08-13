@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clavio — Modern Client Portal & Invoice SaaS Platform</title>
-    <link rel="stylesheet" href="D:\clg\SEM-5\projects\Client-Management-System\resources\css\styles.css" />
-    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css'], ['resources/js/app.js'])
   </head>
   <body class="bg-[var(--bg-main)] text-[var(--text-body)] antialiased min-h-screen flex flex-col selection:bg-[var(--primary)] selection:text-slate-950">
     
