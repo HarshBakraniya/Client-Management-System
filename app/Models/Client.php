@@ -10,8 +10,10 @@ class Client extends Model
         'user_id',
         'name',
         'company',
+        'client_type',
         'email',
         'phone',
+        'tax_id',
         'notes',
         'status',
     ];

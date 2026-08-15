@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clavio — Modern Client Portal & Invoice SaaS Platform</title>
-    @vite(['resources/css/app.css'], ['resources/js/app.js'])
+    @vite(['resources/css/app.css'], ['resources/js/app.js'], ['resources/js/main.js'])
   </head>
   <body class="bg-[var(--bg-main)] text-[var(--text-body)] antialiased min-h-screen flex flex-col selection:bg-[var(--primary)] selection:text-slate-950">
     
@@ -12,7 +12,7 @@
     <header class="sticky top-4 z-50 max-w-7xl mx-auto w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] transition-all">
       <div class="backdrop-blur-xl bg-[var(--bg-card)]/90 border border-[var(--border-color)] rounded-2xl shadow-xl shadow-cyan-500/5 px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
         <!-- Brand Logo -->
-        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
           <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-teal-400 to-emerald-400 p-0.5 shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform shrink-0">
             <div class="w-full h-full bg-[var(--bg-card)] rounded-[10px] flex items-center justify-center">
               <svg class="w-4.5 h-4.5 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -67,7 +67,7 @@
             </span>
           </button>
 
-          <a href="login.html" class="hidden sm:inline-flex px-2.5 sm:px-3 py-2 text-xs font-extrabold text-[var(--text-muted)] hover:text-[var(--primary-text)] transition-colors">
+          <a href="{{ route('login') }}" class="hidden sm:inline-flex px-2.5 sm:px-3 py-2 text-xs font-extrabold text-[var(--text-muted)] hover:text-[var(--primary-text)] transition-colors">
             Login
           </a>
 
@@ -75,7 +75,7 @@
             Register
           </a>
 
-          <a href="app.html" class="px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-black rounded-xl btn-primary flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-cyan-500/15 hover:shadow-cyan-500/25 transition-all">
+          <a href="{{ route('dashboard') }}" class="px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-black rounded-xl btn-primary flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-cyan-500/15 hover:shadow-cyan-500/25 transition-all">
             <span>Dashboard</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
@@ -956,6 +956,5 @@
       </div>
     </footer>
 
-    <script type="module" src="/js/main.js"></script>
   </body>
 </html>
