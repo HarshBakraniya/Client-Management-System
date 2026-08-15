@@ -29,10 +29,10 @@
     </button>
 
     <!-- Quick Add Button -->
-    <button id="header-quick-add-btn" class="px-3.5 py-2 text-xs font-bold rounded-xl btn-primary flex items-center gap-1.5 shadow-md">
+    <a href="{{ route('clients.create', ['return_url' => url()->full()]) }}" class="px-3.5 py-2 text-xs font-bold rounded-xl btn-primary flex items-center gap-1.5 shadow-md">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
       <span class="hidden sm:inline">New Client</span>
-    </button>
+    </a>
 
     <!-- Return to Website Link -->
     <a href=" {{ route('home')  }} " class="p-2 sm:px-3 sm:py-2 text-xs font-bold rounded-xl btn-secondary flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text-main)]" title="Back to Homepage">

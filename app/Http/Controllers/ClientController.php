@@ -28,6 +28,7 @@ class ClientController extends Controller
             'tax_id' => 'nullable|string|max:50',
             'email' => 'required|email|unique:clients,email',
             'phone' => 'nullable|string|max:20',
+            'status' => 'nullable|in:active,archived',
             'notes' => 'nullable|string',
         ]);
 
@@ -50,8 +51,11 @@ class ClientController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:100',
             'company' => 'nullable|string|max:150',
+            'client_type' => 'nullable|string|max:100',
+            'tax_id' => 'nullable|string|max:50',
             'email' => 'required|email|unique:clients,email,' . $client->id,
             'phone' => 'nullable|string|max:20',
+            'status' => 'nullable|in:active,archived',
             'notes' => 'nullable|string',
         ]);
 

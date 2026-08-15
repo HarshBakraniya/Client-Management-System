@@ -10,10 +10,10 @@
           <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1">Overview of client relationships, invoice states, and recorded payments.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="quick-client-btn" class="px-3.5 py-2 text-xs font-bold rounded-xl btn-secondary flex items-center gap-1.5">
+          <a href="{{ route('clients.create', ['return_url' => url()->full()]) }}" id="quick-client-btn" class="px-3.5 py-2 text-xs font-bold rounded-xl btn-secondary flex items-center gap-1.5">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[var(--primary-text)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             Add Client
-          </button>
+          </a>
           <button id="quick-invoice-btn" class="px-4 py-2 text-xs font-black rounded-xl btn-primary flex items-center gap-1.5 shadow-md">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
             Create Invoice
