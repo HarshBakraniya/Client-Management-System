@@ -11,7 +11,7 @@ class ClientController extends Controller
     {
         $clients = auth()->user()->clients()->latest()->get();
 
-        return view('admin.clients.index', compact('clients'));
+        return view('admin.clients.index', compact('clients'))->with('filter', 'all');
     }
 
     public function create()
@@ -101,4 +101,29 @@ class ClientController extends Controller
 
         return view('admin.clients.show', compact('client', 'projects', 'files'));
     }
+
+    public function activeClients()
+    {
+        $clients = auth()->user()
+            ->clients()
+            ->where('status', 'active')
+            ->latest()
+            ->get();
+
+        return view('admin.clients.index', compact('clients'))->with('filter', 'active');
+    }
+
+    public function archivedClients()
+    {
+        $clients = auth()->user()
+            ->clients()
+            ->where('status', 'archived')
+            ->latest()
+            ->get();
+
+        return view('admin.clients.index', compact('clients'))->with('filter', 'archived');
+    }
+
 }
+
+

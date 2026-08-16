@@ -26,6 +26,8 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
+    Route::get('/clients/active', [ClientController::class, 'activeClients'])->name('clients.active-filter');
+    Route::get('/clients/archived', [ClientController::class, 'archivedClients'])->name('clients.archived-filter');
     Route::get('/clients/create', [ClientController::class, 'create'])->name('clients.create');
     Route::post('/clients', [ClientController::class, 'store'])->name('clients.store');
     Route::get('/clients/{client}/edit', [ClientController::class, 'edit'])->name('clients.edit');
@@ -34,5 +36,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/clients/{client}/active', [ClientController::class, 'active'])->name('clients.active');
     Route::delete('/clients/{client}', [ClientController::class, 'destroy'])->name('clients.destroy');
     Route::get('/clients/{client}', [ClientController::class, 'show'])->name('clients.show');
+    
 
 });
