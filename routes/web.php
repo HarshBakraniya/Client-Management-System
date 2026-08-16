@@ -31,5 +31,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/clients/{client}/edit', [ClientController::class, 'edit'])->name('clients.edit');
     Route::put('/clients/{client}', [ClientController::class, 'update'])->name('clients.update'); 
     Route::delete('/clients/{client}/archive', [ClientController::class, 'archive'])->name('clients.archive');
+    Route::patch('/clients/{client}/active', [ClientController::class, 'active'])->name('clients.active');
+    Route::delete('/clients/{client}', [ClientController::class, 'destroy'])->name('clients.destroy');
+    Route::get('/clients/{client}', [ClientController::class, 'show'])->name('clients.show');
 
 });

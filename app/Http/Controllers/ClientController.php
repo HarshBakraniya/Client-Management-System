@@ -72,4 +72,33 @@ class ClientController extends Controller
 
         return redirect()->route('clients.index')->with('success', 'Client archived.');
     }
+
+    public function active(Client $client)
+    {
+        abort_unless($client->user_id === auth()->id(), 403);
+
+        $client->update(['status' => 'active']);
+
+        return redirect()->route('clients.index')->with('success', 'Client activated.');
+    }
+
+     public function destroy(Client $client)
+    {
+        abort_unless($client->user_id === auth()->id(), 403);
+        abort_unless($client->status === 'archived', 403);
+
+        $client->delete();
+
+        return redirect()->route('clients.index')->with('success', 'Client deleted successfully.');
+    }
+
+    public function show(Client $client)
+    {
+        $client->load(['projects', 'files']);
+
+        $projects = $client->projects()->latest()->get();
+        $files    = $client->files()->latest()->get();
+
+        return view('admin.clients.show', compact('client', 'projects', 'files'));
+    }
 }

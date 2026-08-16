@@ -16,17 +16,31 @@
         @include('partials.navbar')
 
         <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+            @yield('content')
+
             @if(session('success'))
-                <div class="clavio-card p-4 rounded-xl text-sm text-emerald-600 border border-emerald-200 bg-emerald-50">
+                <div id="success-message" class="clavio-card p-4 rounded-xl text-sm text-emerald-600 border border-emerald-200 bg-emerald-50 ">
                     {{ session('success') }}
                 </div>
             @endif
-
-            @yield('content')
         </main>
 
         @include('partials.footer')
     </div>
 
+    <script>
+        setTimeout(function () {
+            const message = document.getElementById('success-message');
+
+            if (message) {
+                message.style.opacity = '0';
+
+                setTimeout(function () {
+                    message.remove();
+                }, 200);
+            }
+        }, 1800);
+    </script>
 </body>
 </html>
