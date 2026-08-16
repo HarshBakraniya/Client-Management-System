@@ -21,17 +21,17 @@
   <div class="flex items-center justify-between gap-4 flex-wrap">
     <div class="flex items-center gap-2">
       <span class="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mr-1">Status:</span>
-      <a href="{{ route('clients.active-filter') }}" data-status="active" class="client-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all  
+      <a href="{{ route('clients.active-filter') }}" data-status="active" class="client-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] hover:border-[var(--border-hover)]  bg-[var(--bg-card)] text-[var(--text-muted)] transition-all  
       {{ $filter === 'active'
         ? 'btn-primary'
         : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)]'
         }} ">Active</a>
-      <a href="{{ route('clients.archived-filter') }}" data-status="archived" class="client-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all
+      <a href="{{ route('clients.archived-filter') }}" data-status="archived" class="client-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all
        {{ $filter === 'archived'
         ? 'btn-primary'
         : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)]'
         }}">Archived</a>
-      <a href="{{ route('clients.index') }}" data-status="all" class="client-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all
+      <a href="{{ route('clients.index') }}" data-status="all" class="client-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all
       {{ $filter === 'all'
         ? 'btn-primary'
         : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)]'
