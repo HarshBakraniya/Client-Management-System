@@ -2,9 +2,6 @@
 @section('title', 'Projects and Files')
 @section('content')
 
-{{-- resources/views/clients/partials/client-detail-modal.blade.php --}}
-{{-- or put it directly inside your show page / modal container --}}
-
 <div class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
 <div class="clavio-card max-w-3xl w-full p-6 space-y-6 animate-scale-up max-h-[90vh] overflow-y-auto">
 
