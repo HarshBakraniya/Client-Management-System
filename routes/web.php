@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\InvoiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -25,6 +27,7 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
+    //Clients routes
     Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
     Route::get('/clients/active', [ClientController::class, 'activeClients'])->name('clients.active-filter');
     Route::get('/clients/archived', [ClientController::class, 'archivedClients'])->name('clients.archived-filter');
@@ -38,13 +41,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/clients/{client}', [ClientController::class, 'show'])->name('clients.show');
 
     //Projects routes
-    Route::get('/clients/{client}/projects', [ProjectController::class, 'index'])->name('projects.index');
-    Route::get('/clients/{client}/projects/create', [ProjectController::class, 'create'])->name('projects.create');
-    Route::post('/clients/{client}/projects', [ProjectController::class, 'store'])->name('projects.store');
+    Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+    Route::get('/projects/create', [ProjectController::class, 'create'])->name('projects.create');
+    Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
     Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])->name('projects.edit');
     Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
     Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
 
-    
+    // Ivoices routes
+    Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
+    Route::get('/invoices/create', [InvoiceController::class, 'create'])->name('invoices.create');
+    Route::post('/invoices', [InvoiceController::class, 'store'])->name('invoices.store');
+    Route::get('/invoices/{invoice}/edit', [InvoiceController::class, 'edit'])->name('invoices.edit');
+    Route::put('/invoices/{invoice}', [InvoiceController::class, 'update'])->name('invoices.update');
+    Route::delete('/invoices/{invoice}', [InvoiceController::class, 'destroy'])->name('invoices.destroy');   
 
 });

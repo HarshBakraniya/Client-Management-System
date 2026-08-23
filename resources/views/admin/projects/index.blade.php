@@ -7,10 +7,10 @@
           <h1 class="text-2xl sm:text-3xl font-black text-[var(--text-main)] tracking-tight">Projects Portfolio</h1>
           <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1">Track active, planned, and completed client engagements across your portfolio.</p>
         </div>
-        <button id="add-project-standalone-btn" onclick="openAddProjectModal()" class="px-4 py-2.5 text-xs font-black rounded-xl btn-primary flex items-center gap-2 shadow-md">
+        <a href="{{ route('projects.create', ['return_url' => url()->full()]) }}" id="add-project-standalone-btn" onclick="openAddProjectModal()" class="px-4 py-2.5 text-xs font-black rounded-xl btn-primary flex items-center gap-2 shadow-md">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
           Add New Project
-        </button>
+        </a>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -66,11 +66,233 @@
             <option value="all">All Clients</option>
           </select>
           <div id="projects-count-label" class="text-xs text-[var(--text-muted)] font-mono font-semibold shrink-0">
-            Showing 0 projects
+            Showing {{ $projects->count() }} projects
           </div>
         </div>
       </div>
 
-      <div id="projects-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="projects-grid-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+          @forelse($projects as $project)
+
+              @php
+                  $client = $project->client;
+
+                  $clientName = $client
+                      ? ($client->company
+                          ? $client->company . ' (' . $client->name . ')'
+                          : $client->name)
+                      : 'Unassigned Client';
+
+                  $statusBadge = 'bg-cyan-500/10 text-cyan-500 border-cyan-500/30';
+
+                  if ($project->status === 'Completed') {
+                      $statusBadge = 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30';
+                  }
+
+                  if ($project->status === 'On Hold') {
+                      $statusBadge = 'bg-amber-500/10 text-amber-500 border-amber-500/30';
+                  }
+
+                  // If your Project model has invoices relationship
+                  $linkedInvoices = $project->invoices ?? collect();
+
+                  $totalInvoiced = $linkedInvoices->sum('total');
+              @endphp
+
+
+              <div class="clavio-card p-5 space-y-4 flex flex-col justify-between group relative">
+
+                  <!-- Project Information -->
+                  <div class="space-y-3">
+
+                      <div class="flex items-start justify-between gap-3">
+
+                          <div class="min-w-0">
+
+                              <!-- Status -->
+                              <span
+                                  class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-lg border {{ $statusBadge }}"
+                              >
+                                  {{ $project->status }}
+                              </span>
+
+                              <!-- Project Title -->
+                              <h3
+                                  class="text-base font-extrabold text-[var(--text-main)] mt-2 leading-tight break-words"
+                              >
+                                  {{ $project->title }}
+                              </h3>
+
+                          </div>
+
+
+                          <!-- Edit -->
+                          <a
+                              href="{{ route('projects.edit', $project) }}"
+                              class="text-[var(--text-muted)] hover:text-[var(--text-main)] text-xs font-bold shrink-0 px-2 py-1 rounded-lg border border-[var(--border-color)] hover:bg-[var(--primary-light)] transition-colors"
+                          >
+                              Edit
+                          </a>
+
+                      </div>
+
+
+                      <!-- Client Tag -->
+                      <div
+                          class="p-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] flex items-center justify-between gap-2"
+                      >
+
+                          <div class="min-w-0">
+
+                              <span
+                                  class="text-[9px] font-extrabold text-[var(--text-muted)] uppercase tracking-wider block"
+                              >
+                                  Client Account
+                              </span>
+
+                              <span
+                                  class="text-xs font-bold text-[var(--text-main)] truncate block"
+                              >
+                                  {{ $clientName }}
+                              </span>
+
+                          </div>
+
+
+                          @if($client)
+
+                              <a
+                                  href="{{ route('clients.show', $client) }}"
+                                  class="px-2 py-1 text-[10px] font-extrabold rounded-lg btn-secondary shrink-0"
+                              >
+                                  Profile
+                              </a>
+
+                          @endif
+
+                      </div>
+
+
+                      <!-- Description -->
+                      @if($project->description)
+
+                          <p class="text-xs text-[var(--text-muted)] line-clamp-3 leading-relaxed break-words">
+                              {{ $project->description }}
+                          </p>
+
+                      @else
+
+                          <p class="text-xs text-[var(--text-muted)] italic">
+                              No detailed description provided.
+                          </p>
+
+                      @endif
+
+                  </div>
+
+
+                  <!-- Bottom Section -->
+                  <div class="pt-3 border-t border-[var(--border-color)] space-y-3">
+
+                      <!-- Invoice Information -->
+                      <div class="flex items-center justify-between text-xs gap-2">
+
+                          <span class="text-[var(--text-muted)] font-medium">
+                              Invoiced Activity:
+                          </span>
+
+                          <span class="font-extrabold font-mono text-[var(--text-main)]">
+
+                              ₹{{ number_format($totalInvoiced, 2) }}
+
+                              <span class="text-[10px] font-normal text-[var(--text-muted)]">
+                                  ({{ $linkedInvoices->count() }} inv)
+                              </span>
+
+                          </span>
+
+                      </div>
+
+
+                      <!-- Actions -->
+                      <div class="flex items-center justify-between gap-2 pt-1">
+
+                          <!-- Create Invoice  -->
+                          <a 
+                              href="{{ route('invoices.create', [
+                                  'client' => $project->client_id,
+                                  'project' => $project->id
+                              ]) }}" 
+                              class="px-3 py-1.5 text-xs font-extrabold rounded-lg btn-primary flex items-center gap-1.5 shadow-xs"
+                          >
+
+                              <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  class="w-3.5 h-3.5"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2.5"
+                              >
+                                  <path d="M5 12h14"/>
+                                  <path d="M12 5v14"/>
+                              </svg>
+
+                              <span>Create Invoice</span>
+
+                          </a>
+
+
+                          <!-- Delete -->
+                          <form
+                              action="{{ route('projects.destroy', $project) }}"
+                              method="POST"
+                              onsubmit="return confirm('Are you sure you want to delete this project?');"
+                          >
+
+                              @csrf
+                              @method('DELETE')
+
+                              <button
+                                  type="submit"
+                                  class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors"
+                              >
+                                  Delete
+                              </button>
+
+                          </form>
+
+                      </div>
+
+                  </div>
+
+              </div>
+
+
+          @empty
+
+              <div class="col-span-full clavio-card p-10 text-center space-y-3">
+
+                  <p class="text-sm font-bold text-[var(--text-main)]">
+                      No projects found matching your filter criteria.
+                  </p>
+
+                  <p class="text-xs text-[var(--text-muted)]">
+                      Try adjusting search query or filters, or create a new project record.
+                  </p>
+
+                  <a
+                      href="{{ route('projects.create') }}"
+                      class="px-4 py-2 text-xs font-bold rounded-xl btn-primary inline-flex items-center gap-1.5 mt-2"
+                  >
+                      + Add New Project
+                  </a>
+
+              </div>
+
+          @endforelse
+
+      </div>
     </div>
 @endsection
