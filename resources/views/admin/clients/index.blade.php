@@ -201,7 +201,7 @@
                 <!-- Projects / Documents -->
                 <div class="flex items-center gap-1.5 mr-auto">
 
-                    <a href="{{ route('clients.show', $client,  ['return_url' => url()->full()]) }}"
+                    <a href="{{ route('clients.show', ['client' => $client ,'return_url' => url()->full()]) }}"
                         class="px-2 py-1 text-[11px] font-extrabold rounded-lg bg-[var(--primary-light)] text-[var(--primary-text)] hover:bg-[var(--primary-border)] transition-colors flex items-center gap-1 shadow-xs"
                     >
 

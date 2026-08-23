@@ -33,7 +33,7 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-            <a href="{{ route('clients.edit', $client) }}" onclick="openEditClientModal('{{ $client->id }}')"
+            <a href="{{ route('clients.edit', ['client' => $client ,'return_url' => url()->full()]) }}" onclick="openEditClientModal('{{ $client->id }}')"
                     class="px-3 py-1.5 text-xs font-bold rounded-xl border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)]">
                 Edit Client
             </a>
@@ -83,13 +83,13 @@
                 </p>
             </div>
 
-            <button onclick="openAddProjectModal('{{ $client->id }}')"
+            <a href="{{ route('projects.create', ['return_url' => url()->full()]) }}" onclick="openAddProjectModal('{{ $client->id }}')"
                     class="px-3.5 py-2 text-xs font-black rounded-xl btn-primary flex items-center gap-1.5 shadow-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path d="M5 12h14"/><path d="M12 5v14"/>
                 </svg>
                 Add Project
-            </button>
+            </a>
         </div>
 
         {{-- Projects List --}}
@@ -128,10 +128,10 @@
                         </div>
 
                         <div class="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border-color)]">
-                            <button onclick="openEditProjectModal('{{ $p->id }}')"
+                            <a href="{{ route('projects.edit', ['project' => $p ,'return_url' => url()->full()]) }}" onclick="openEditProjectModal('{{ $p->id }}')"
                                     class="px-3 py-1.5 text-xs font-bold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)] transition-colors">
                                 Edit
-                            </button>
+                            </a>
                             <button onclick="deleteProjectRecord('{{ $p->id }}', '{{ $client->id }}')"
                                     class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors">
                                 Delete

@@ -129,7 +129,7 @@
 
                           <!-- Edit -->
                           <a
-                              href="{{ route('projects.edit', $project) }}"
+                              href="{{ route('projects.edit', ['project' => $project ,'return_url' => url()->full()]) }}"
                               class="text-[var(--text-muted)] hover:text-[var(--text-main)] text-xs font-bold shrink-0 px-2 py-1 rounded-lg border border-[var(--border-color)] hover:bg-[var(--primary-light)] transition-colors"
                           >
                               Edit
@@ -163,7 +163,7 @@
                           @if($client)
 
                               <a
-                                  href="{{ route('clients.show', $client) }}"
+                                  href="{{ route('clients.show', ['client' => $client ,'return_url' => url()->full()]) }}"
                                   class="px-2 py-1 text-[10px] font-extrabold rounded-lg btn-secondary shrink-0"
                               >
                                   Profile
@@ -248,7 +248,7 @@
                           <form
                               action="{{ route('projects.destroy', $project) }}"
                               method="POST"
-                              onsubmit="return confirm('Are you sure you want to delete this project?');"
+                              onsubmit="return openDeleteModal(event, this, '{{ $project->name }}')"
                           >
 
                               @csrf
@@ -295,4 +295,77 @@
 
       </div>
     </div>
+
+    <div id="delete-modal"
+     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+     style="background: rgba(0,0,0,0.6);">
+
+        <div class="w-full max-w-md rounded-2xl p-6 bg-[var(--bg-card)] border border-[var(--border-color)] shadow-2xl">
+
+            <h2 class="text-lg font-black text-[var(--text-main)]">
+                Delete Project?
+            </h2>
+
+            <p class="text-sm text-[var(--text-muted)] mt-2">
+                Are you sure you want to permanently delete
+                <span id="delete-project-name" class="font-bold text-[var(--text-main)]"></span>?
+            </p>
+
+            <p class="text-xs text-rose-500 font-bold mt-3">
+                This will permanently delete the project and all associated data,
+                including invoices, files, and other records.
+            </p>
+
+            <p class="text-xs text-[var(--text-muted)] mt-2">
+                This action cannot be undone.
+            </p>
+
+            <div class="flex justify-end gap-2 mt-5">
+
+                <button type="button"
+                        onclick="closeDeleteModal()"
+                        class="px-4 py-2 text-xs font-bold rounded-xl border border-[var(--border-color)] text-[var(--text-muted)]">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        onclick="confirmDelete()"
+                        class="px-4 py-2 text-xs font-black rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition-colors">
+                    Delete Permanently
+                </button>
+
+            </div>
+        </div>
+    </div>
 @endsection
+
+@push('scripts')
+<script>
+
+        let deleteForm = null;
+
+        function openDeleteModal(event, form, projectName) {
+            event.preventDefault();
+
+            deleteForm = form;
+
+            document.getElementById('delete-project-name').textContent = projectName;
+            document.getElementById('delete-modal').classList.remove('hidden');
+
+            return false;
+        }
+
+        function closeDeleteModal() {
+            deleteForm = null;
+
+            document.getElementById('delete-modal').classList.add('hidden');
+        }
+
+        function confirmDelete() {
+            if (deleteForm) {
+                deleteForm.submit();
+            }
+        }
+</script>
+
+@endpush

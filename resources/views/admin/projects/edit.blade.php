@@ -1,0 +1,78 @@
+@extends('layouts.admin')
+
+@section('title', 'Edit Projects')
+
+@section('content')
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="clavio-card max-w-md w-full p-6 space-y-5 animate-scale-up">
+        <div class="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
+            <div>
+            <h3 class="text-base font-black text-[var(--text-main)]">Edit Project</h3>
+            </div>
+            <a href="{{ request('return_url', route('projects.index')) }}" class="modal-close-btn text-[var(--text-muted)] hover:text-[var(--text-main)] text-xl font-bold">&times;</a>
+        </div>
+
+        <form action="{{ route('projects.update', $project) }}" method="POST" id="add-project-form" class="space-y-4">
+            @csrf
+            @method('PUT')
+            <div>
+                <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">Select Client Account *</label>
+                <select id="proj-client-id" name="client_id" required class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
+                    <option value="">Select a client</option>
+                    @foreach($clients as $client)
+                        <option value="{{ $client->id }}" {{ old('client_id', $project->client_id ?? '') == $client->id ? 'selected' : '' }}>
+                            {{ $client->company ? $client->company . ' (' . $client->name . ')' : $client->name }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('client_id')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
+            </div>
+           
+
+            <div>
+            <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">Project Title *</label>
+            <input type="text" name="title" value="{{ old('title', $project->title) }}" id="proj-title" placeholder="e.g. Website Redesign & Infrastructure" required class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold" />
+            @error('title')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
+            </div>
+
+            <div>
+            <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">Short Description (Optional)</label>
+            <textarea name="description" id="proj-desc" rows="3" placeholder="Brief scope summary or engagement deliverables..." class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input">{{ old('description', $project->description) }}</textarea>
+            @error('description')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
+            </div>
+
+            <div>
+            <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">Status *</label>
+            <select name="status" id="proj-status" class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
+                <option
+                        value="active"
+                        {{ old('status', $project->status ?? '') === 'active' ? 'selected' : '' }}
+                    >
+                        Active
+                    </option>
+
+                    <option
+                        value="on_hold"
+                        {{ old('status', $project->status ?? '') === 'on_hold' ? 'selected' : '' }}
+                    >
+                        On Hold
+                    </option>
+
+                    <option
+                        value="completed"
+                        {{ old('status', $project->status ?? '') === 'completed' ? 'selected' : '' }}
+                    >
+                        Completed
+                    </option>
+            </select>
+            @error('status')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border-color)] flex items-center justify-end gap-3">
+            <a href="{{ request('return_url', route('projects.index')) }}" type="button" class="modal-close-btn px-4 py-2 text-xs font-bold rounded-xl btn-secondary">Cancel</a>
+            <button type="submit" class="px-5 py-2 text-xs font-black rounded-xl btn-primary">Update Project</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection

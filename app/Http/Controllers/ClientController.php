@@ -95,7 +95,6 @@ class ClientController extends Controller
     public function show(Client $client)
     {
         abort_unless($client->user_id === auth()->id(), 403);
-        $client->load(['projects', 'files']);
 
         $projects = $client->projects()->latest()->get();
         $files    = $client->files()->latest()->get();

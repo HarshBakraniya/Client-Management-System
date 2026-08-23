@@ -20,7 +20,7 @@
                 <select id="proj-client-id" name="client_id" required class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
                     <option value="">Select a client</option>
                     @foreach($clients as $client)
-                        <option value="{{ $client->id }}" {{ old('client_id') == $client->id ? 'selected' : '' }}>
+                        <option value="{{ $client->id }}" {{ old('client_id', $project->client_id ?? '') == $client->id ? 'selected' : '' }}>
                             {{ $client->company ? $client->company . ' (' . $client->name . ')' : $client->name }}
                         </option>
                     @endforeach
