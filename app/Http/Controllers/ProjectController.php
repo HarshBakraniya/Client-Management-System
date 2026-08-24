@@ -15,9 +15,15 @@ class ProjectController extends Controller
             $query->where('client_id', $request->client_id);
         }
 
+        if ($request->filled('status') && $request->status !== 'all') {
+            $query->where('status', $request->status);
+        }
+
         $projects = $query->get();
 
-        return view('admin.projects.index', compact('projects'));
+        $clients = auth()->user()->clients()->where('status', 'active')->get();
+
+        return view('admin.projects.index', compact('projects','clients'));
     }
 
     public function create()

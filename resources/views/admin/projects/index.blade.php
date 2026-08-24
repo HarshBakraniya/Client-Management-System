@@ -17,7 +17,7 @@
         <div class="clavio-card p-4 flex items-center justify-between">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] block">Total Projects</span>
-            <span id="proj-kpi-total" class="text-2xl font-black text-[var(--text-main)] font-mono">0</span>
+            <span id="proj-kpi-total" class="text-2xl font-black text-[var(--text-main)] font-mono">{{ $projects->count() }}</span>
           </div>
           <div class="p-2 rounded-xl bg-[var(--primary-light)] text-[var(--primary-text)]">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
@@ -26,7 +26,7 @@
         <div class="clavio-card p-4 flex items-center justify-between">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] block">Active Engagements</span>
-            <span id="proj-kpi-active" class="text-2xl font-black text-cyan-500 font-mono">0</span>
+            <span id="proj-kpi-active" class="text-2xl font-black text-cyan-500 font-mono">{{ $projects->where('status', 'active')->count() }}</span>
           </div>
           <div class="p-2 rounded-xl bg-cyan-500/10 text-cyan-500">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
@@ -35,7 +35,7 @@
         <div class="clavio-card p-4 flex items-center justify-between">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] block">On Hold</span>
-            <span id="proj-kpi-onhold" class="text-2xl font-black text-amber-500 font-mono">0</span>
+            <span id="proj-kpi-onhold" class="text-2xl font-black text-amber-500 font-mono">{{ $projects->where('status', 'on_hold')->count() }}</span>
           </div>
           <div class="p-2 rounded-xl bg-amber-500/10 text-amber-500">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/></svg>
@@ -44,7 +44,7 @@
         <div class="clavio-card p-4 flex items-center justify-between">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] block">Completed</span>
-            <span id="proj-kpi-completed" class="text-2xl font-black text-emerald-500 font-mono">0</span>
+            <span id="proj-kpi-completed" class="text-2xl font-black text-emerald-500 font-mono">{{ $projects->where('status', 'completed')->count() }}</span>
           </div>
           <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -55,16 +55,55 @@
       <div class="flex items-center justify-between gap-4 flex-wrap">
         <div class="flex items-center gap-2 flex-wrap">
           <span class="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mr-1">Status:</span>
-          <button data-proj-status="all" class="proj-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all">All</button>
-          <button data-proj-status="Active" class="proj-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all">Active</button>
-          <button data-proj-status="On Hold" class="proj-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all">On Hold</button>
-          <button data-proj-status="Completed" class="proj-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all">Completed</button>
+          <a href="{{ route('projects.index', request()->except('status')) }}" class="proj-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all
+          {{ !request('status') || request('status') === 'all'
+            ? 'btn-primary'
+            : 'bg-[var(--bg-card)] text-[var(--text-muted)]' }}
+          ">All</a>
+          <a href="{{ route('projects.index', array_merge(request()->except('status'), ['status' => 'Active'])) }}" class="proj-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all
+          {{ request('status') === 'Active'
+            ? 'btn-primary'
+            : 'bg-[var(--bg-card)] text-[var(--text-muted)]' }}
+          ">Active</a>
+          <a href="{{ route('projects.index', array_merge(request()->except('status'), ['status' => 'On_Hold'])) }}" class="proj-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all
+          {{ request('status') === 'On_Hold'
+            ? 'btn-primary'
+            : 'bg-[var(--bg-card)] text-[var(--text-muted)]' }}
+          ">On Hold</a>
+          <a href="{{ route('projects.index', array_merge(request()->except('status'), ['status' => 'Completed'])) }}" class="proj-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all
+          {{ request('status') === 'Completed'
+            ? 'btn-primary'
+            : 'bg-[var(--bg-card)] text-[var(--text-muted)]' }}
+          ">Completed</a>
         </div>
 
         <div class="flex items-center gap-3">
-          <select id="projects-client-filter" class="px-3 py-1.5 text-xs rounded-xl clavio-input font-bold text-[var(--text-main)]">
-            <option value="all">All Clients</option>
-          </select>
+          
+            <form method="GET" action="{{ route('projects.index') }}">
+
+                <input type="hidden" name="status" value="{{ request('status') }}">
+
+                <select
+                    name="client_id"
+                    onchange="this.form.submit()"
+                    class="px-3 py-1.5 text-xs rounded-xl clavio-input font-bold text-[var(--text-main)]"
+                >
+                    <option value="">All Clients</option>
+
+                    @foreach($clients as $client)
+                        <option
+                            value="{{ $client->id }}"
+                            {{ request('client_id') == $client->id ? 'selected' : '' }}
+                        >
+                            {{ $client->company
+                                ? $client->company . ' (' . $client->name . ')'
+                                : $client->name
+                            }}
+                        </option>
+                    @endforeach
+                </select>
+
+            </form>
           <div id="projects-count-label" class="text-xs text-[var(--text-muted)] font-mono font-semibold shrink-0">
             Showing {{ $projects->count() }} projects
           </div>
@@ -86,11 +125,11 @@
 
                   $statusBadge = 'bg-cyan-500/10 text-cyan-500 border-cyan-500/30';
 
-                  if ($project->status === 'Completed') {
+                  if ($project->status === 'completed') {
                       $statusBadge = 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30';
                   }
 
-                  if ($project->status === 'On Hold') {
+                  if ($project->status === 'on_hold') {
                       $statusBadge = 'bg-amber-500/10 text-amber-500 border-amber-500/30';
                   }
 
@@ -98,7 +137,8 @@
                   $linkedInvoices = $project->invoices ?? collect();
 
                   $totalInvoiced = $linkedInvoices->sum('total');
-              @endphp
+
+               @endphp
 
 
               <div class="clavio-card p-5 space-y-4 flex flex-col justify-between group relative">
@@ -111,6 +151,7 @@
                           <div class="min-w-0">
 
                               <!-- Status -->
+                               
                               <span
                                   class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-lg border {{ $statusBadge }}"
                               >
