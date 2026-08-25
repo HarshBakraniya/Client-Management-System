@@ -83,7 +83,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('projects.create', ['return_url' => url()->full()]) }}" onclick="openAddProjectModal('{{ $client->id }}')"
+            <a href="{{ route('projects.create', ['client_id' => $client->id, 'return_url' => url()->full()]) }}" onclick="openAddProjectModal('{{ $client->id }}')"
                     class="px-3.5 py-2 text-xs font-black rounded-xl btn-primary flex items-center gap-1.5 shadow-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path d="M5 12h14"/><path d="M12 5v14"/>
@@ -121,7 +121,7 @@
                             </div>
 
                             @if($p->description)
-                                <p class="text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">
+                                <p class="text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed break-all sm:break-words overflow-hidden">
                                     {{ $p->description }}
                                 </p>
                             @endif
@@ -132,10 +132,23 @@
                                     class="px-3 py-1.5 text-xs font-bold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)] transition-colors">
                                 Edit
                             </a>
-                            <button onclick="deleteProjectRecord('{{ $p->id }}', '{{ $client->id }}')"
-                                    class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors">
-                                Delete
-                            </button>
+                            <form
+                                action="{{ route('projects.destroy', $p) }}"
+                                method="POST"
+                                onsubmit="return openDeleteModal(event, this, '{{ $p->name }}')"
+                            >
+
+                                @csrf
+                                @method('DELETE')
+
+                                <button
+                                    type="submit"
+                                    class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors"
+                                >
+                                    Delete
+                                </button>
+
+                            </form>
                         </div>
                     </div>
                 @endforeach
@@ -227,4 +240,77 @@
 </div>
 </div>
 
+ <div id="delete-modal"
+     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+     style="background: rgba(0,0,0,0.6);">
+
+        <div class="w-full max-w-md rounded-2xl p-6 bg-[var(--bg-card)] border border-[var(--border-color)] shadow-2xl">
+
+            <h2 class="text-lg font-black text-[var(--text-main)]">
+                Delete Project?
+            </h2>
+
+            <p class="text-sm text-[var(--text-muted)] mt-2">
+                Are you sure you want to permanently delete
+                <span id="delete-project-name" class="font-bold text-[var(--text-main)]"></span>?
+            </p>
+
+            <p class="text-xs text-rose-500 font-bold mt-3">
+                This will permanently delete the project and all associated data,
+                including invoices, files, and other records.
+            </p>
+
+            <p class="text-xs text-[var(--text-muted)] mt-2">
+                This action cannot be undone.
+            </p>
+
+            <div class="flex justify-end gap-2 mt-5">
+
+                <button type="button"
+                        onclick="closeDeleteModal()"
+                        class="px-4 py-2 text-xs font-bold rounded-xl border border-[var(--border-color)] text-[var(--text-muted)]">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        onclick="confirmDelete()"
+                        class="px-4 py-2 text-xs font-black rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition-colors">
+                    Delete Permanently
+                </button>
+
+            </div>
+        </div>
+    </div>
 @endsection
+
+@push('scripts')
+<script>
+
+        let deleteForm = null;
+
+        function openDeleteModal(event, form, projectName) {
+            event.preventDefault();
+
+            deleteForm = form;
+
+            document.getElementById('delete-project-name').textContent = projectName;
+            document.getElementById('delete-modal').classList.remove('hidden');
+
+            return false;
+        }
+
+        function closeDeleteModal() {
+            deleteForm = null;
+
+            document.getElementById('delete-modal').classList.add('hidden');
+        }
+
+        function confirmDelete() {
+            if (deleteForm) {
+                deleteForm.submit();
+            }
+        }
+</script>
+
+@endpush
+

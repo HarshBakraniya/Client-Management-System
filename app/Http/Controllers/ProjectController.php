@@ -26,11 +26,18 @@ class ProjectController extends Controller
         return view('admin.projects.index', compact('projects','clients'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        $clients = auth()->user()->clients()->where('status', 'active')->get();
+        $targetClient = null;
 
-        return view('admin.projects.create', compact('clients'));
+        if ($request->filled('client_id')) {
+            $targetClient = auth()->user()->clients()->find($request->client_id);
+        }
+
+        $clients = $targetClient ? collect() : auth()->user()->clients()->where('status', 'active')->get();
+
+        return view('admin.projects.create', compact('clients', 'targetClient'));
+
     }
 
     public function store(Request $request)
