@@ -78,7 +78,7 @@
                     <p class="text-slate-500 font-mono text-[11px] mt-1.5">
 
                         <span class="font-bold text-slate-700">
-                            Tax / VAT ID:
+                            TAX / VAT ID:
                         </span>
 
                         {{ $invoice->client->tax_id }}

@@ -224,7 +224,7 @@
                     </a>
 
 
-                    <a href="{{ route('files.index', ['client_id' => $client->id]) }}"
+                    <a href="{{ route('clients.show', ['client' => $client ,'return_url' => url()->full()]) }}"
                         class="px-1.5 py-1 text-[11px] font-extrabold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)] transition-colors flex items-center gap-1 shadow-xs"
                     >
 

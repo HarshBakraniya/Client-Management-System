@@ -6,16 +6,14 @@
 
 <div class="space-y-6 animate-fade-in">
 
-    {{-- =========================================================
-         HEADER
-    ========================================================== --}}
+    {{-- HEADER --}}
+
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[var(--border-color)]">
 
         <div>
             <h1 class="text-2xl sm:text-3xl font-black text-[var(--text-main)] tracking-tight">
                 Invoices Ledger
             </h1>
-
             <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
                 Itemized billing statements, tax calculations, and payment tracking.
             </p>
@@ -33,74 +31,56 @@
 
                 <path d="M5 12h14"/>
                 <path d="M12 5v14"/>
-
             </svg>
 
             Create Invoice
-
         </a>
-
     </div>
 
 
-    {{-- =========================================================
-         SUMMARY CARDS
-    ========================================================== --}}
+    {{-- SUMMARY CARDS --}}
+
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
         {{-- Gross --}}
         <div class="clavio-card p-4">
-
             <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                 Gross Invoiced Volume
             </p>
-
             <p class="text-2xl font-black text-[var(--text-main)] mt-1 font-mono">
                 ${{ number_format($gross, 2) }}
             </p>
-
         </div>
-
 
         {{-- Collected --}}
         <div class="clavio-card p-4">
-
             <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                 Revenue Collected
             </p>
-
             <p class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 font-mono">
                 ${{ number_format($collected, 2) }}
             </p>
-
         </div>
-
 
         {{-- Outstanding --}}
         <div class="clavio-card p-4">
-
             <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                 Outstanding Balance
             </p>
-
             <p class="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1 font-mono">
                 ${{ number_format($outstanding, 2) }}
             </p>
-
         </div>
-
     </div>
 
 
-    {{-- =========================================================
-         STATUS FILTER
-    ========================================================== --}}
+    {{-- STATUS FILTER --}}
+
     <div class="flex items-center gap-2 overflow-x-auto pb-1">
 
         <span class="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mr-1 whitespace-nowrap">
             Filter Status:
         </span>
-
 
         {{-- ALL --}}
         <a href="{{ route('invoices.index') }}"
@@ -113,7 +93,6 @@
 
         </a>
 
-
         {{-- DRAFT --}}
         <a href="{{ route('invoices.index', ['status' => 'draft']) }}"
            class="invoice-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] transition-all whitespace-nowrap
@@ -124,7 +103,6 @@
             Draft
 
         </a>
-
 
         {{-- SENT --}}
         <a href="{{ route('invoices.index', ['status' => 'sent']) }}"
@@ -137,7 +115,6 @@
 
         </a>
 
-
         {{-- PAID --}}
         <a href="{{ route('invoices.index', ['status' => 'paid']) }}"
            class="invoice-filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-color)] transition-all whitespace-nowrap
@@ -148,58 +125,45 @@
             Paid
 
         </a>
-
     </div>
 
 
-    {{-- =========================================================
-         INVOICE TABLE
-    ========================================================== --}}
-    <div class="clavio-card overflow-hidden">
+    {{-- INVOICE TABLE --}}
 
+    <div class="clavio-card overflow-hidden">
         <div class="overflow-x-auto">
 
             <table class="w-full text-left border-collapse">
 
                 {{-- TABLE HEADER --}}
                 <thead>
-
                     <tr class="border-b border-[var(--border-color)] bg-[var(--bg-main)] text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
 
                         <th class="p-4">
                             Invoice #
                         </th>
-
                         <th class="p-4">
                             Client
                         </th>
-
                         <th class="p-4">
                             Project / Engagement
                         </th>
-
                         <th class="p-4 text-center">
                             Items
                         </th>
-
                         <th class="p-4">
                             Total Amount
                         </th>
-
                         <th class="p-4">
                             Status
                         </th>
-
                         <th class="p-4">
                             Due Date
                         </th>
-
                         <th class="p-4 text-right">
                             Actions
                         </th>
-
                     </tr>
-
                 </thead>
 
 
@@ -207,14 +171,11 @@
                 <tbody class="divide-y divide-[var(--border-color)] text-xs font-medium">
 
 
-                    {{-- =================================================
-                         INVOICE LOOP
-                    ================================================== --}}
+                    {{-- INVOICE LOOP --}}
+
                     @forelse($invoices as $invoice)
 
-
                         @php
-
                             /*
                              * Status badge
                              */
@@ -228,7 +189,6 @@
                                 $badgeClass = 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30';
                             }
 
-
                             /*
                              * Client name
                              *
@@ -240,14 +200,12 @@
                                     : $invoice->client->name)
                                 : 'Unassigned Client';
 
-
                             /*
                              * Project name
                              */
                             $projectName = $invoice->project
                                 ? $invoice->project->title
                                 : 'Standard Engagement';
-
 
                             /*
                              * Number of line items
@@ -260,100 +218,67 @@
                         <tr class="hover:bg-[var(--bg-main)] transition-colors">
 
 
-                            {{-- =========================================
-                                 INVOICE NUMBER
-                            ========================================== --}}
-                            <td class="p-4">
+                            {{-- INVOICE NUMBER --}}
 
+                            <td class="p-4">
                                 <span class="font-mono font-bold text-[var(--primary-text)]">
                                     {{ $invoice->invoice_number }}
                                 </span>
-
                             </td>
 
+                            {{-- CLIENT --}}
 
-                            {{-- =========================================
-                                 CLIENT
-                            ========================================== --}}
                             <td class="p-4">
-
                                 <div class="font-bold text-[var(--text-main)]">
                                     {{ $clientName }}
                                 </div>
-
                             </td>
 
+                            {{-- PROJECT --}}
 
-                            {{-- =========================================
-                                 PROJECT
-                            ========================================== --}}
                             <td class="p-4 text-[var(--text-muted)]">
-
                                 {{ $projectName }}
-
                             </td>
 
+                            {{-- ITEMS COUNT --}}
 
-                            {{-- =========================================
-                                 ITEMS COUNT
-                            ========================================== --}}
                             <td class="p-4 text-center font-mono text-[var(--text-muted)]">
-
                                 {{ $itemsCount }}
-
                             </td>
 
+                            {{-- TOTAL --}}
 
-                            {{-- =========================================
-                                 TOTAL
-                            ========================================== --}}
                             <td class="p-4">
-
                                 <span class="font-mono font-bold text-[var(--text-main)]">
                                     ${{ number_format($invoice->total, 2) }}
                                 </span>
-
                             </td>
 
+                            {{-- STATUS --}}
 
-                            {{-- =========================================
-                                 STATUS
-                            ========================================== --}}
                             <td class="p-4">
-
                                 <span class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider rounded-lg border {{ $badgeClass }}">
-
                                     {{ $invoice->status }}
-
                                 </span>
-
                             </td>
 
+                            {{-- DUE DATE --}}
 
-                            {{-- =========================================
-                                 DUE DATE
-                            ========================================== --}}
                             <td class="p-4 text-[var(--text-muted)] font-mono whitespace-nowrap">
 
                                 {{ \Carbon\Carbon::parse($invoice->due_date)->format('Y-m-d') }}
-
                             </td>
 
+                            {{-- ACTIONS --}}
 
-                            {{-- =========================================
-                                 ACTIONS
-                            ========================================== --}}
                             <td class="p-4 text-right whitespace-nowrap">
-
 
                                 {{-- VIEW --}}
                                 <a href="{{ route('invoices.show', $invoice) }}"
                                    class="inline-block px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)] transition-colors">
 
                                     View Statement
-
                                 </a>
-
 
                                 {{-- EDIT --}}
                                 <a href="{{ route('invoices.edit', [
@@ -363,31 +288,16 @@
                                    class="inline-block px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)] transition-colors">
 
                                     Edit
-
                                 </a>
 
-
                                 {{-- MARK PAID --}}
+
                                 @if($invoice->status !== 'paid')
-
-                                    <form action="{{ route('invoices.mark-paid', $invoice) }}"
-                                          method="POST"
-                                          class="inline">
-
-                                        @csrf
-                                        @method('PATCH')
-
-                                        <button type="submit"
-                                                class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors">
-
-                                            Mark Paid
-
-                                        </button>
-
-                                    </form>
-
+                                    <a href="{{ route('payments.create', ['invoice_id' => $invoice->id, 'return_url' => url()->full()]) }}"
+                                    class="inline-block px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors">
+                                        Mark Paid
+                                    </a>
                                 @endif
-
 
                                 {{-- DELETE --}}
                                 <form action="{{ route('invoices.destroy', $invoice) }}"
@@ -406,22 +316,15 @@
                                     </button>
 
                                 </form>
-
-
                             </td>
-
                         </tr>
 
+                    {{-- EMPTY STATE--}}
 
-                    {{-- =================================================
-                         EMPTY STATE
-                    ================================================== --}}
                     @empty
 
                         <tr>
-
-                            <td colspan="8"
-                                class="p-10 text-center">
+                            <td colspan="8" class="p-10 text-center">
 
                                 <div class="flex flex-col items-center justify-center">
 
@@ -486,7 +389,7 @@
 
             <p class="text-xs text-rose-500 font-bold mt-3">
                 This will permanently delete the invoice and all associated data,
-                including files, and other records.
+                including files,payments and other records.
             </p>
 
             <p class="text-xs text-[var(--text-muted)] mt-2">

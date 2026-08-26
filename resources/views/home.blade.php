@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clavio — Modern Client Portal & Invoice SaaS Platform</title>
-    @vite(['resources/css/app.css'], ['resources/js/app.js'], ['resources/js/main.js'])
+    @vite(['resources/css/app.css'], ['resources/js/app.js'])
   </head>
   <body class="bg-[var(--bg-main)] text-[var(--text-body)] antialiased min-h-screen flex flex-col selection:bg-[var(--primary)] selection:text-slate-950">
     
@@ -958,3 +958,5 @@
 
   </body>
 </html>
+
+

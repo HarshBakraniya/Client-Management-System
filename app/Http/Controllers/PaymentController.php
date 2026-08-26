@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Invoice;
 use App\Models\Payment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class PaymentController extends Controller
 {
@@ -45,6 +46,7 @@ class PaymentController extends Controller
             'client_id' => $invoice->client_id,
             'amount' => $validated['amount'],
             'method' => $validated['method'],
+            'reference_number' => $this->generateRandomPaymentReference(),
             'payment_date' => $validated['payment_date'],
             'notes' => $validated['notes'] ?? null,
             'status' => 'approved',
@@ -105,5 +107,13 @@ class PaymentController extends Controller
         }
 
         $invoice->save();
+    }
+
+    private function generateRandomPaymentReference(): string
+    {
+        $year = now()->year;
+        
+        // Generates a shorter format like: PAY-2026-A4F9
+        return sprintf('PAY-%d-%s', $year, strtoupper(Str::random(4)));
     }
 }

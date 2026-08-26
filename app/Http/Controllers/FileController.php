@@ -13,13 +13,19 @@ class FileController extends Controller
     {
         $query = ClientFile::forUser(auth()->user())->with('client')->latest();
 
-        if ($request->filled('client_id')) {
+        if ($request->filled('client_id') && $request->client_id !== 'all') {
             $query->where('client_id', $request->client_id);
         }
 
         $files = $query->get();
 
-        return view('admin.files.index', compact('files'));
+        // Group by client
+        $grouped = $files->groupBy('client_id');
+
+        // For the filter dropdown
+        $clients = auth()->user()->clients()->orderBy('name')->get();
+
+        return view('admin.files.index', compact('files', 'grouped', 'clients'));
     }
 
     public function create()

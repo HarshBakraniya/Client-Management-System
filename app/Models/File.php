@@ -18,7 +18,12 @@ class File extends Model
         'uploaded_by',
     ];
 
-    public $timestamps = ['created_at'];
+    public $timestamps = false;
+
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
 
     // Relationships
     public function client()

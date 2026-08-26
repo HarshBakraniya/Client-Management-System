@@ -26,7 +26,7 @@ class Payment extends Model
         'payment_date' => 'date',
     ];
 
-    public $timestamps = ['created_at'];
+    public $timestamps = false;
 
     // Relationships
     public function invoice()
