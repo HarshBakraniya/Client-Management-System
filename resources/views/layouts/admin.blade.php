@@ -20,7 +20,7 @@
             @yield('content')
 
             @if(session('success'))
-                <div id="success-message" class="clavio-card p-4 rounded-xl text-sm text-emerald-600 border border-emerald-200 bg-emerald-50 ">
+                <div id="success-message" class="px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                     {{ session('success') }}
                 </div>
             @endif
@@ -40,7 +40,7 @@
                     message.remove();
                 }, 200);
             }
-        }, 1800);
+        }, 2000);
     </script>
 </body>
 </html>

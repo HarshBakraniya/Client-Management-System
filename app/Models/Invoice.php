@@ -10,6 +10,7 @@ class Invoice extends Model
     use BelongsToTenant;
     protected $fillable = [
         'client_id',
+        'project_id',
         'invoice_number',
         'issue_date',
         'due_date',

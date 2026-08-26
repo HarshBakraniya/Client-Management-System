@@ -8,11 +8,32 @@ use Illuminate\Http\Request;
 
 class InvoiceController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $invoices = Invoice::forUser(auth()->user())->with('client')->latest()->get();
+        $query = Invoice::forUser(auth()->user())
+            ->with(['client', 'project', 'items'])
+            ->latest();
 
-        return view('admin.invoices.index', compact('invoices'));
+        if ($request->filled('status') && $request->status !== 'all') {
+            $query->where('status', $request->status);
+        }
+
+        $invoices = $query->get();
+
+        $gross = $invoices->sum('total');
+
+        $collected = $invoices->sum('amount_paid');
+
+        $outstanding = $invoices->sum(function ($invoice) {
+            return max(0, $invoice->total - $invoice->amount_paid);
+        });
+
+        return view('admin.invoices.index', compact(
+            'invoices',
+            'gross',
+            'collected',
+            'outstanding'
+        ));
     }
 
     public function create()
@@ -158,5 +179,18 @@ class InvoiceController extends Controller
         $count = Invoice::forUser(auth()->user())->whereYear('created_at', $year)->count() + 1;
 
         return sprintf('INV-%d-%03d', $year, $count);
+    }
+
+    public function show(Invoice $invoice)
+    {
+        abort_unless($invoice->belongsToUser(auth()->user()), 403);
+
+        $invoice->load([
+            'client',
+            'items',
+            'project',
+        ]);
+
+        return view('admin.invoices.show', compact('invoice'));
     }
 }
