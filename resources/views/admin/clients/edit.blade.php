@@ -6,7 +6,7 @@
 <div class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
     <div class="clavio-card max-w-lg w-full p-6 space-y-5 animate-scale-up">
       <div class="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
-        <h3 class="text-lg font-black text-[var(--text-main)]">Add New Client</h3>
+        <h3 class="text-lg font-black text-[var(--text-main)]">Edit Client</h3>
         <a href="{{ request('return_url', route('clients.index')) }}" class="modal-close-btn text-[var(--text-muted)] hover:text-[var(--text-main)] text-xl font-bold">&times;</a>
       </div>
 

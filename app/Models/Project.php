@@ -27,6 +27,11 @@ class Project extends Model
         return $this->hasMany(File::class);
     }
 
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
     public function projectUpdates()
     {
         return $this->hasMany(ProjectUpdate::class);

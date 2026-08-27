@@ -135,9 +135,14 @@
                             <form
                                 action="{{ route('projects.destroy', $p) }}"
                                 method="POST"
-                                onsubmit="return openDeleteModal(event, this, '{{ $p->name }}')"
+                                onsubmit="return openDeleteModal(
+                                    event,
+                                    this,
+                                    'Project',
+                                    @js($p->name),
+                                    'This will permanently delete the project and all associated data, including invoices, files, and other records.'
+                                )"
                             >
-
                                 @csrf
                                 @method('DELETE')
 
@@ -147,7 +152,6 @@
                                 >
                                     Delete
                                 </button>
-
                             </form>
                         </div>
                     </div>
@@ -175,13 +179,13 @@
                 </p>
             </div>
 
-            <button onclick="openAddFileModal('{{ $client->id }}')"
+            <a href="{{ route('files.create', ['client_id' => $client->id,'return_url' => url()->full()]) }}" onclick="openAddFileModal('{{ $client->id }}')"
                     class="px-3.5 py-2 text-xs font-black rounded-xl btn-primary flex items-center gap-1.5 shadow-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path d="M12 5v14"/><path d="M5 12h14"/>
                 </svg>
                 Upload Document
-            </button>
+            </a>
         </div>
 
         {{-- Files List --}}
@@ -211,7 +215,7 @@
                         </div>
 
                         <div class="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border-color)]">
-                            <button onclick="downloadOrViewDocument('{{ $f->id }}', '{{ $f->file_name }}')"
+                            <a href="{{ route('files.download', $f) }}" onclick="downloadOrViewDocument('{{ $f->id }}', '{{ $f->file_name }}')"
                                     class="px-3 py-1.5 text-xs font-bold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)] transition-colors flex items-center gap-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -219,11 +223,29 @@
                                     <line x1="12" x2="12" y1="15" y2="3"/>
                                 </svg>
                                 View / Download
-                            </button>
-                            <button onclick="deleteClientFileRecord('{{ $f->id }}', '{{ $client->id }}')"
-                                    class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors">
-                                Delete
-                            </button>
+                            </a>
+                            <form
+                                action="{{ route('files.destroy', $f) }}"
+                                method="POST"
+                                onsubmit="return openDeleteModal(
+                                    event,
+                                    this,
+                                    'File',
+                                    @js($f->name),
+                                    'This will permanently delete this file from the system.'
+                                )"
+                            >
+                                @csrf
+                                @method('DELETE')
+
+                                <button
+                                    type="submit"
+                                    class="px-2.5 py-1.5 text-xs font-bold rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors"
+                                >
+                                    Delete
+                                </button>
+                            </form>
+                       
                         </div>
                     </div>
                 @endforeach
@@ -240,77 +262,95 @@
 </div>
 </div>
 
- <div id="delete-modal"
-     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
-     style="background: rgba(0,0,0,0.6);">
+<!-- Reusable Delete Modal -->
+<div id="delete-modal"
+     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
 
-        <div class="w-full max-w-md rounded-2xl p-6 bg-[var(--bg-card)] border border-[var(--border-color)] shadow-2xl">
+    <div class="w-full max-w-md rounded-2xl p-6 bg-[var(--bg-card)] border border-[var(--border-color)] shadow-2xl">
 
-            <h2 class="text-lg font-black text-[var(--text-main)]">
-                Delete Project?
-            </h2>
+        <h2 id="delete-modal-title"
+            class="text-lg font-black text-[var(--text-main)]">
+            Delete?
+        </h2>
 
-            <p class="text-sm text-[var(--text-muted)] mt-2">
-                Are you sure you want to permanently delete
-                <span id="delete-project-name" class="font-bold text-[var(--text-main)]"></span>?
-            </p>
+        <p class="text-sm text-[var(--text-muted)] mt-2">
+            Are you sure you want to permanently delete
+            <span id="delete-module-name"
+                  class="font-bold text-[var(--text-main)]"></span>?
+        </p>
 
-            <p class="text-xs text-rose-500 font-bold mt-3">
-                This will permanently delete the project and all associated data,
-                including invoices, files, and other records.
-            </p>
+        <p id="delete-modal-warning"
+           class="text-xs text-rose-500 font-bold mt-3">
+        </p>
 
-            <p class="text-xs text-[var(--text-muted)] mt-2">
-                This action cannot be undone.
-            </p>
+        <p class="text-xs text-[var(--text-muted)] mt-2">
+            This action cannot be undone.
+        </p>
 
-            <div class="flex justify-end gap-2 mt-5">
+        <div class="flex justify-end gap-2 mt-5">
 
-                <button type="button"
-                        onclick="closeDeleteModal()"
-                        class="px-4 py-2 text-xs font-bold rounded-xl border border-[var(--border-color)] text-[var(--text-muted)]">
-                    Cancel
-                </button>
+            <button type="button"
+                    onclick="closeDeleteModal()"
+                    class="px-4 py-2 text-xs font-bold rounded-xl border border-[var(--border-color)] text-[var(--text-muted)] hover:bg-[var(--bg-main)] transition-colors">
+                Cancel
+            </button>
 
-                <button type="button"
-                        onclick="confirmDelete()"
-                        class="px-4 py-2 text-xs font-black rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition-colors">
-                    Delete Permanently
-                </button>
+            <button type="button"
+                    onclick="confirmDelete()"
+                    class="px-4 py-2 text-xs font-black rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition-colors">
+                Delete Permanently
+            </button>
 
-            </div>
         </div>
     </div>
+</div>
 @endsection
 
 @push('scripts')
+
 <script>
 
-        let deleteForm = null;
+    let deleteForm = null;
 
-        function openDeleteModal(event, form, projectName) {
-            event.preventDefault();
+    function openDeleteModal(event, form, type, itemName, warning = '') {
 
-            deleteForm = form;
+        // Stop the form from submitting immediately
+        event.preventDefault();
 
-            document.getElementById('delete-project-name').textContent = projectName;
-            document.getElementById('delete-modal').classList.remove('hidden');
+        // Remember which form the user wants to submit
+        deleteForm = form;
 
-            return false;
+        // Set modal title
+        document.getElementById('delete-modal-title').textContent =
+            `Delete ${type}?`;
+
+        // Set item name
+        document.getElementById('delete-module-name').textContent =
+            itemName;
+
+        // Set warning
+        document.getElementById('delete-modal-warning').textContent =
+            warning;
+
+        // Show modal
+        document.getElementById('delete-modal').classList.remove('hidden');
+
+        // Important: prevent normal form submission
+        return false;
+    }
+    function closeDeleteModal() {
+        // Forget the selected form
+        deleteForm = null;
+
+        // Hide modal
+        document.getElementById('delete-modal').classList.add('hidden');
+    }
+    function confirmDelete() {
+        // Submit the form that was saved by openDeleteModal()
+        if (deleteForm) {
+            deleteForm.submit();
         }
-
-        function closeDeleteModal() {
-            deleteForm = null;
-
-            document.getElementById('delete-modal').classList.add('hidden');
-        }
-
-        function confirmDelete() {
-            if (deleteForm) {
-                deleteForm.submit();
-            }
-        }
+    }
 </script>
-
 @endpush
 

@@ -4,7 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clavio — @yield('title', 'Dashboard')</title>
-    @vite(['resources/css/app.css'], ['resources/js/app.js'])
+    <script>
+        (function () {
+                const theme = localStorage.getItem('theme') || 'dark';
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+        })();
+    </script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('scripts')
 </head>
 <body class="bg-[var(--bg-main)] text-[var(--text-body)] antialiased min-h-screen flex">

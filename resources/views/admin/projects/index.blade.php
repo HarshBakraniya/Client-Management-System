@@ -239,16 +239,20 @@
                       <!-- Invoice Information -->
                       <div class="flex items-center justify-between text-xs gap-2">
 
+                        @php
+                            $totalInvoiced = $project->invoices->sum('total');
+                        @endphp
+
                           <span class="text-[var(--text-muted)] font-medium">
                               Invoiced Activity:
                           </span>
 
                           <span class="font-extrabold font-mono text-[var(--text-main)]">
 
-                              ₹{{ number_format($totalInvoiced, 2) }}
+                              ${{ number_format($totalInvoiced, 2) }}
 
                               <span class="text-[10px] font-normal text-[var(--text-muted)]">
-                                  ({{ $linkedInvoices->count() }} inv)
+                                  ({{ $project->invoices->count() }} inv)
                               </span>
 
                           </span>
@@ -263,7 +267,8 @@
                           <a 
                               href="{{ route('invoices.create', [
                                   'client' => $project->client_id,
-                                  'project' => $project->id
+                                  'project' => $project->id, 
+                                  'return_url' => url()->full()
                               ]) }}" 
                               class="px-3 py-1.5 text-xs font-extrabold rounded-lg btn-primary flex items-center gap-1.5 shadow-xs"
                           >

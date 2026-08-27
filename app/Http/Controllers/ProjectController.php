@@ -9,7 +9,7 @@ class ProjectController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Project::forUser(auth()->user())->with('client')->latest();
+        $query = Project::forUser(auth()->user())->with(['client', 'invoices'])->latest();
 
         if ($request->filled('client_id')) {
             $query->where('client_id', $request->client_id);

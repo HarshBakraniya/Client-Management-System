@@ -17,7 +17,7 @@
   <!-- Header Right Actions -->
   <div class="flex items-center gap-2 sm:gap-3">
     <!-- Theme Toggle Switch -->
-    <button id="theme-toggle-app-btn" class="theme-toggle-btn px-3 py-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--primary-light)] text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs shrink-0 cursor-pointer" title="Toggle Light/Dark Theme">
+    <button data-theme-toggle class="theme-toggle-btn px-3 py-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--primary-light)] text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs shrink-0 cursor-pointer" title="Toggle Light/Dark Theme">
       <span class="theme-icon-sun hidden dark:inline-flex items-center gap-1.5 text-amber-400">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         <span class="text-[11px] font-extrabold text-[var(--text-main)]">Light</span>
