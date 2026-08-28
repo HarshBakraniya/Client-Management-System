@@ -32,7 +32,7 @@
             </div>
           </div>
           <div class="mt-3">
-            <span id="kpi-active-clients" class="text-3xl font-black text-[var(--text-main)] font-mono">0</span>
+            <span id="kpi-active-clients" class="text-3xl font-black text-[var(--text-main)] font-mono">{{ $activeClients ?? 0 }}</span>
             <span class="text-xs text-[var(--text-muted)] ml-2">clients</span>
           </div>
           <p class="text-[11px] text-[var(--text-muted)] mt-2">Active business accounts</p>
@@ -47,7 +47,7 @@
             </div>
           </div>
           <div class="mt-3">
-            <span id="kpi-invoices-month" class="text-3xl font-black text-[var(--text-main)] font-mono">0</span>
+            <span id="kpi-invoices-month" class="text-3xl font-black text-[var(--text-main)] font-mono">{{ $invoicesThisMonth ?? 0 }}</span>
             <span class="text-xs text-[var(--text-muted)] ml-2">statements</span>
           </div>
           <p id="kpi-month-label" class="text-[11px] text-[var(--text-muted)] mt-2">Issued this month</p>
@@ -62,7 +62,7 @@
             </div>
           </div>
           <div class="mt-3">
-            <span id="kpi-revenue-collected" class="text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">$0.00</span>
+            <span id="kpi-revenue-collected" class="text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">${{ number_format($paymentsCollected ?? 0, 2) }}</span>
           </div>
           <p class="text-[11px] text-[var(--text-muted)] mt-2">Recorded payment settlements</p>
         </div>
@@ -76,7 +76,7 @@
             </div>
           </div>
           <div class="mt-3">
-            <span id="kpi-outstanding-balance" class="text-3xl font-black text-amber-600 dark:text-amber-400 font-mono">$0.00</span>
+            <span id="kpi-outstanding-balance" class="text-3xl font-black text-amber-600 dark:text-amber-400 font-mono">${{ number_format($outstanding ?? 0, 2) }}</span>
           </div>
           <p class="text-[11px] text-[var(--text-muted)] mt-2">Unpaid & pending invoices</p>
         </div>
@@ -120,9 +120,9 @@
             <h3 class="text-base font-extrabold text-[var(--text-main)]">Recent Invoices</h3>
             <p class="text-xs text-[var(--text-muted)] mt-0.5">Quick access to latest billing activity.</p>
           </div>
-          <button id="view-all-invoices-btn" class="px-3 py-1.5 text-xs font-bold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)] transition-all">
+          <a href="{{ route('invoices.index') }}" id="view-all-invoices-btn" class="px-3 py-1.5 text-xs font-bold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)] transition-all">
             View All Invoices →
-          </button>
+          </a>
         </div>
 
         <div class="overflow-x-auto">
@@ -136,8 +136,29 @@
                 <th class="p-3">Status</th>
               </tr>
             </thead>
-            <tbody id="dash-recent-invoices-tbody" class="divide-y divide-[var(--border-color)] text-xs">
-              <!-- Rendered via JS -->
+            <tbody class="divide-y divide-[var(--border-color)] text-xs">
+                @forelse($recentInvoices as $inv)
+                    <tr>
+                        <td class="p-3 font-mono font-bold text-[var(--primary-text)]">{{ $inv->invoice_number }}</td>
+                        <td class="p-3 font-bold">{{ $inv->client->name ?? '—' }}</td>
+                        <td class="p-3 font-mono text-[var(--text-muted)]">
+                            {{ $inv->issue_date ? \Carbon\Carbon::parse($inv->issue_date)->format('Y-m-d') : '—' }}
+                        </td>
+                        <td class="p-3 font-mono">${{ number_format($inv->total, 2) }}</td>
+                        <td class="p-3">
+                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-lg border
+                                {{ $inv->status === 'paid' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30' :
+                                  ($inv->status === 'sent' ? 'bg-amber-500/10 text-amber-500 border-amber-500/30' :
+                                  'bg-slate-500/10 text-slate-500 border-slate-500/30') }}">
+                                {{ $inv->status }}
+                            </span>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="p-6 text-center text-[var(--text-muted)]">No invoices yet.</td>
+                    </tr>
+                @endforelse
             </tbody>
           </table>
         </div>
@@ -146,5 +167,19 @@
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/chart.js defer"></script>
+    <script>
+        window.dashboardChartData = {
+            // Best: use server-prepared data
+            revenueLabels: @json($revenueLabels ?? []),
+            revenueData: @json($revenueData ?? []),
+            statusLabels: @json($statusLabels ?? ['Draft', 'Sent', 'Paid']),
+            statusData: @json($statusData ?? [0, 0, 0]),
+
+            // Optional fallback arrays
+            invoices: @json($chartInvoices ?? []),
+            payments: @json($chartPayments ?? []),
+        };
+    </script>
+
+    @vite('resources/js/dashboard.js')
 @endpush

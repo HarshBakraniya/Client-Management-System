@@ -21,7 +21,7 @@
         </div>
         <div>
           <h1 class="font-black text-lg tracking-tight text-[var(--text-main)] leading-tight">Clavio</h1>
-          <span class="text-[10px] font-bold text-[var(--primary-text)] uppercase tracking-widest block">Client Portal</span>
+          <span class="text-[10px] font-bold text-[var(--primary-text)] uppercase tracking-widest block">Client Platform</span>
         </div>
       </a>
       <button id="close-mobile-sidebar" class="lg:hidden p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)]">
@@ -29,44 +29,87 @@
       </button>
     </div>
 
-    <!-- Navigation Links -->
+ <!-- Navigation Links -->
     <nav class="space-y-1 pt-2">
-      <a href="{{ route('dashboard') }}" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--primary-light)] transition-all text-left border border-transparent">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+      <a href="{{ route('dashboard') }}"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+        {{ request()->routeIs('dashboard')
+            ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm'
+            : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+        <span class="{{ request()->routeIs('dashboard') ? 'text-cyan-400' : '' }} shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        </span>
         <span>Dashboard</span>
       </a>
 
-      <a href="{{ route('clients.index') }}" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--primary-light)] transition-all text-left border border-transparent">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <a href="{{ route('clients.index') }}"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+        {{ request()->routeIs('clients.*')
+            ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm'
+            : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+        <span class="{{ request()->routeIs('clients.*') ? 'text-cyan-400' : '' }} shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
         <span>Clients Directory</span>
       </a>
 
-      <a href="{{ route('projects.index') }}" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--primary-light)] transition-all text-left border border-transparent">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <a href="{{ route('projects.index') }}"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+        {{ request()->routeIs('projects.*')
+            ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm'
+            : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+        <span class="{{ request()->routeIs('projects.*') ? 'text-cyan-400' : '' }} shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </span>
         <span>Projects</span>
       </a>
 
-      <a href="{{ route('invoices.index') }}" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--primary-light)] transition-all text-left border border-transparent">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+      <a href="{{ route('invoices.index') }}"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+        {{ request()->routeIs('invoices.*')
+            ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm'
+            : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+        <span class="{{ request()->routeIs('invoices.*') ? 'text-cyan-400' : '' }} shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+        </span>
         <span>Invoices Ledger</span>
       </a>
 
-      <a href="{{ route('payments.index') }}" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--primary-light)] transition-all text-left border border-transparent">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+      <a href="{{ route('payments.index') }}"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+        {{ request()->routeIs('payments.*')
+            ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm'
+            : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+        <span class="{{ request()->routeIs('payments.*') ? 'text-cyan-400' : '' }} shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        </span>
         <span>Payments</span>
       </a>
 
-      <a href="{{ route('files.index') }}" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--primary-light)] transition-all text-left border border-transparent">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L8.6 3.3A2 2 0 0 0 6.9 2.5H4a2 2 0 0 0-2 2v13.5a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      <a href="{{ route('files.index') }}"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+        {{ request()->routeIs('files.*')
+            ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm'
+            : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+        <span class="{{ request()->routeIs('files.*') ? 'text-cyan-400' : '' }} shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L8.6 3.3A2 2 0 0 0 6.9 2.5H4a2 2 0 0 0-2 2v13.5a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        </span>
         <span>Files & Documents</span>
       </a>
+
     </nav>
   </div>
 
   <!-- Sidebar Bottom Footer -->
   <div class="pt-4 border-t border-[var(--border-color)] space-y-1">
-    <a href="{{ route('settings') }}" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--primary-light)] transition-all text-left border border-transparent">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+    <a href="{{ route('settings') }}"
+      class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+      {{ request()->routeIs('settings')
+          ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm'
+          : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+      <span class="{{ request()->routeIs('settings') ? 'text-cyan-400' : '' }} shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </span>
       <span>Settings</span>
     </a>
     <form action="{{ route('logout') }}" method="POST">

@@ -28,7 +28,7 @@
         </div>
         <div>
           <span class="font-black text-xl tracking-tight text-[var(--text-main)] block leading-none">Clavio</span>
-          <span class="text-[10px] font-extrabold text-[var(--primary-text)] uppercase tracking-widest block mt-0.5">SaaS Client Portal</span>
+          <span class="text-[10px] font-extrabold text-[var(--primary-text)] uppercase tracking-widest block mt-0.5">Client Management Platform</span>
         </div>
       </a>
 

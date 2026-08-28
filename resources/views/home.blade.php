@@ -19,7 +19,7 @@
   <body class="bg-[var(--bg-main)] text-[var(--text-body)] antialiased min-h-screen flex flex-col selection:bg-[var(--primary)] selection:text-slate-950">
     
     <!-- Floating Glassmorphic Header / Navigation Bar -->
-    <header class="sticky top-4 z-50 max-w-7xl mx-auto w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] transition-all">
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-7xl w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] transition-all">
       <div class="backdrop-blur-xl bg-[var(--bg-card)]/90 border border-[var(--border-color)] rounded-2xl shadow-xl shadow-cyan-500/5 px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
         <!-- Brand Logo -->
         <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
@@ -114,7 +114,7 @@
     </header>
 
     <!-- Main Landing Page Content -->
-    <main class="flex-1">
+    <main class="flex-1 pt-16 sm:pt-20">
       
       <!-- HERO SECTION -->
       <section class="relative py-20 px-4 sm:px-8 max-w-6xl mx-auto text-center space-y-8 overflow-hidden">

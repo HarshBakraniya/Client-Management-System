@@ -1,5 +1,5 @@
 <!-- App Header/Navbar Component -->
-<header class="h-16 clavio-header sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-4">
+<header class="h-16 clavio-header fixed top-0 left-0 right-0 lg:left-64 z-30 px-4 sm:px-6 flex items-center justify-between gap-4">
   <div class="flex items-center gap-3 flex-1 max-w-md">
     <button id="open-mobile-sidebar" class="lg:hidden p-2 rounded-xl border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>

@@ -15,19 +15,24 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
                 <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">Select Client *</label>
-                <select id="inv-client" name="client_id" required class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
-                    <option value="">Select a client</option>
-                    @foreach($clients as $client)
-                        <option value="{{ $client->id }}"
-                                data-tax-id="{{ $client->tax_id ?? '' }}"
-                                {{ old('client_id') == $client->id ? 'selected' : '' }}>
-                            {{ $client->company ? $client->company . ' (' . $client->name . ')' : $client->name }}
-                        </option>
-                    @endforeach
-                </select>
-                @error('client_id')
-                    <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
-                @enderror
+                @if($targetClient)
+                    <input type="text" value="{{ $targetClient->company ?: $targetClient->name }}" readonly disabled
+                        class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold opacity-60 cursor-not-allowed">
+                    <input type="hidden" id="inv-client" name="client_id" value="{{ $targetClient->id }}">
+                @else
+                    <select id="inv-client" name="client_id" required class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
+                        <option value="">Select a client</option>
+                        @foreach($clients as $client)
+                            <option value="{{ $client->id }}"
+                                    data-tax-id="{{ $client->tax_id ?? '' }}"
+                                    {{ old('client_id') == $client->id ? 'selected' : '' }}>
+                                {{ $client->company ? $client->company . ' (' . $client->name . ')' : $client->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('client_id')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
+                @endif
+
             </div>
 
             <div>
@@ -38,9 +43,15 @@
 
             <div>
                 <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">Project (optional)</label>
-                <select id="inv-project" name="project_id" class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
-                    <option value="">-- None / General Engagement --</option>
-                </select>
+                @if($targetProject)
+                    <input type="text" value="{{ $targetProject->title }}" readonly disabled
+                        class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold opacity-60 cursor-not-allowed">
+                    <input type="hidden" name="project_id" value="{{ $targetProject->id }}">
+                @else
+                    <select id="inv-project" name="project_id" data-current-project="{{ old('project_id') }}" class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
+                        <option value="">-- None / General Engagement --</option>
+                    </select>
+                @endif
             </div>
 
             <div>
@@ -48,6 +59,7 @@
                     Client Tax ID / VAT Number
                 </label>
                 <input type="text" id="tax_id_display"
+                    value="{{ $targetClient->tax_id ?? '' }}"
                     placeholder="Auto-populated from client profile"
                     readonly 
                     class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-mono font-bold opacity-80">
@@ -70,7 +82,6 @@
                 <select name="status" class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
                     <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
                     <option value="sent" {{ old('status', 'sent') == 'sent' ? 'selected' : '' }}>Sent</option>
-                    <option value="paid" {{ old('status') == 'paid' ? 'selected' : '' }}>Paid</option>
                 </select>
             </div>
         </div>
@@ -143,16 +154,19 @@
     const clientSelect = document.getElementById('inv-client');
     const projectSelect = document.getElementById('inv-project');
 
-    function populateProjectsForClient() {
-        const clientId = clientSelect.value;
-        const clientProjects = allProjects.filter(p => p.client_id == clientId);
-        projectSelect.innerHTML = clientProjects.length === 0
-            ? '<option value="">-- No projects for this client --</option>'
-            : '<option value="">-- None / General Engagement --</option>' +
-            clientProjects.map(p => `<option value="${p.id}">${p.title} (${p.status})</option>`).join('');
+    if (clientSelect && clientSelect.tagName === 'SELECT' && projectSelect) {
+        function populateProjectsForClient(preselectId = null) {
+            const clientId = clientSelect.value;
+            const clientProjects = allProjects.filter(p => p.client_id == clientId);
+            projectSelect.innerHTML = clientProjects.length === 0
+                ? '<option value="">-- No projects for this client --</option>'
+                : '<option value="">-- None / General Engagement --</option>' +
+                clientProjects.map(p => `<option value="${p.id}">${p.title} (${p.status})</option>`).join('');
+            if (preselectId) projectSelect.value = preselectId;
+        }
+        clientSelect.addEventListener('change', () => populateProjectsForClient());
+        if (clientSelect.value) populateProjectsForClient(projectSelect.dataset.currentProject);
     }
-    clientSelect.addEventListener('change', populateProjectsForClient);
-    if (clientSelect.value) populateProjectsForClient();
 
     let itemIndex = 1;
     const itemsContainer = document.getElementById('line-items-container');
@@ -208,14 +222,15 @@
             return;
         }
 
-        function fillTaxId() {
-            const selected = clientSelect.options[clientSelect.selectedIndex];
-            const taxId = selected.getAttribute('data-tax-id') || '';
-            taxInput.value = taxId;
-            console.log('Selected Tax ID:', taxId); // for debugging
+        if (clientSelect && clientSelect.tagName === 'SELECT' && taxInput) {
+            function fillTaxId() {
+                const selected = clientSelect.options[clientSelect.selectedIndex];
+                const taxId = selected.getAttribute('data-tax-id') || '';
+                taxInput.value = taxId;
+                console.log('Selected Tax ID:', taxId); // for debugging
+            }
+            clientSelect.addEventListener('change', fillTaxId);
         }
-
-        clientSelect.addEventListener('change', fillTaxId);
 
         // Fill on page load (if a client is already selected)
         fillTaxId();

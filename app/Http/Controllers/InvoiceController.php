@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class InvoiceController extends Controller
 {
     public function index(Request $request)
-    {
+    { 
         $query = Invoice::forUser(auth()->user())
             ->with(['client', 'project', 'items'])
             ->latest();
@@ -20,13 +20,14 @@ class InvoiceController extends Controller
 
         $invoices = $query->get();
 
-        $gross = $invoices->sum('total');
+        $allForSummary = Invoice::forUser(auth()->user())->get();
+        $gross = $allForSummary->sum('total');
+        $collected = $allForSummary->sum(fn ($i) => (float) ($i->amount_paid ?? 0));
 
-        $collected = $invoices->sum('amount_paid');
-
-        $outstanding = $invoices->sum(function ($invoice) {
-            return max(0, $invoice->total - $invoice->amount_paid);
-        });
+        $outstanding = Invoice::forUser(auth()->user())
+            ->where('status', 'sent')
+            ->get()
+            ->sum(fn ($inv) => max(0, (float) $inv->total - (float) ($inv->amount_paid ?? 0)));
 
         return view('admin.invoices.index', compact(
             'invoices',
@@ -36,12 +37,24 @@ class InvoiceController extends Controller
         ));
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        $clients = auth()->user()->clients()->where('status', 'active')->get();
+        $targetProject = null;
+        $targetClient = null;
+
+        if ($request->filled('project')) {
+            $targetProject = \App\Models\Project::forUser(auth()->user())->find($request->project);
+            if ($targetProject) {
+                $targetClient = $targetProject->client;
+            }
+        } elseif ($request->filled('client')) {
+            $targetClient = auth()->user()->clients()->find($request->client);
+        }
+
+        $clients = $targetClient ? collect() : auth()->user()->clients()->where('status', 'active')->get();
         $projects = \App\Models\Project::forUser(auth()->user())->get();
 
-        return view('admin.invoices.create', compact('clients', 'projects'));
+        return view('admin.invoices.create', compact('clients', 'projects', 'targetClient', 'targetProject'));
     }
 
     public function store(Request $request)
@@ -175,10 +188,19 @@ class InvoiceController extends Controller
 
     private function generateInvoiceNumber(): string
     {
-        $year = now()->year;
-        $count = Invoice::forUser(auth()->user())->whereYear('created_at', $year)->count() + 1;
-
-        return sprintf('INV-%d-%03d', $year, $count);
+        $year = now()->year; $count = Invoice::forUser(auth()->user()) ->whereYear('created_at', $year) ->count() + 1; 
+        
+        $invoiceNumber = sprintf('INV-%d-%03d', $year, $count); 
+        
+        if (Invoice::where('invoice_number', $invoiceNumber)->exists()) 
+        { 
+            do { 
+                $count++; 
+                $invoiceNumber = sprintf('INV-%d-%03d', $year, $count); 
+            } while (Invoice::where('invoice_number', $invoiceNumber)->exists()); 
+        } 
+            
+        return $invoiceNumber;  
     }
 
     public function show(Invoice $invoice)

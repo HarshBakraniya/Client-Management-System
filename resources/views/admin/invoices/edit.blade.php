@@ -71,7 +71,6 @@
                 <select name="status" class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
                     <option value="draft" {{ old('status', $invoice->status) == 'draft' ? 'selected' : '' }}>Draft</option>
                     <option value="sent" {{ old('status', $invoice->status) == 'sent' ? 'selected' : '' }}>Sent</option>
-                    <option value="paid" {{ old('status', $invoice->status) == 'paid' ? 'selected' : '' }}>Paid</option>
                 </select>
             </div>
         </div>

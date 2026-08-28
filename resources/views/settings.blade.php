@@ -27,7 +27,7 @@
           <h3 class="text-xs font-black uppercase tracking-wider text-[var(--text-main)]">Appearance Mode</h3>
           <p class="text-xs text-[var(--text-muted)] mt-0.5">Switch between crisp light mode and deep navy dark mode.</p>
         </div>
-        <button id="settings-theme-toggle-btn" class="px-4 py-2 text-xs font-bold rounded-xl btn-secondary flex items-center gap-2">
+        <button id="settings-theme-toggle-btn" data-theme-toggle class="px-4 py-2 text-xs font-bold rounded-xl btn-secondary flex items-center gap-2">
           <span class="dark:hidden">🌙 Switch to Dark Theme</span>
           <span class="hidden dark:inline">☀️ Switch to Light Theme</span>
         </button>

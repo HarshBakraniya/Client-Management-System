@@ -281,6 +281,8 @@
                                 </a>
 
                                 {{-- EDIT --}}
+
+                                @if($invoice->status !== 'paid' && $invoice->status !== 'sent')
                                 <a href="{{ route('invoices.edit', [
                                     'invoice' => $invoice,
                                     'return_url' => url()->full()
@@ -289,6 +291,7 @@
 
                                     Edit
                                 </a>
+                                @endif
 
                                 {{-- MARK PAID --}}
 
