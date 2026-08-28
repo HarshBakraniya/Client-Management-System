@@ -107,8 +107,8 @@
         <a href="#faq" class="block py-2 hover:text-[var(--primary-text)]">FAQ</a>
         <a href="#contact" class="block py-2 hover:text-[var(--primary-text)]">Contact Support</a>
         <div class="pt-3 border-t border-[var(--border-color)] flex items-center gap-3">
-          <a href="login.html" class="flex-1 py-2 text-center rounded-xl border border-[var(--border-color)] text-[var(--text-main)] font-bold">Login</a>
-          <a href="register.html" class="flex-1 py-2 text-center rounded-xl btn-primary font-bold">Register</a>
+          <a href="{{ route('login') }}" class="flex-1 py-2 text-center rounded-xl border border-[var(--border-color)] text-[var(--text-main)] font-bold">Login</a>
+          <a href="{{ route('register') }}" class="flex-1 py-2 text-center rounded-xl btn-primary font-bold">Register</a>
         </div>
       </div>
     </header>
@@ -139,7 +139,7 @@
 
         <!-- CTA Action Cluster -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <a href="app.html" class="w-full sm:w-auto px-8 py-3.5 text-sm font-black rounded-xl btn-primary shadow-xl shadow-cyan-500/20 flex items-center justify-center gap-2 hover:scale-[1.02] transition-all">
+          <a href="{{ route('dashboard') }}" class="w-full sm:w-auto px-8 py-3.5 text-sm font-black rounded-xl btn-primary shadow-xl shadow-cyan-500/20 flex items-center justify-center gap-2 hover:scale-[1.02] transition-all">
             <span>Launch Workspace</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
@@ -633,7 +633,7 @@
                 </div>
               </div>
 
-              <a href="register.html" class="w-full py-3 text-xs font-bold rounded-xl btn-secondary text-center block">
+              <a href="{{ route('register') }}" class="w-full py-3 text-xs font-bold rounded-xl btn-secondary text-center block">
                 Get Started Free
               </a>
             </div>
@@ -676,7 +676,7 @@
                 </div>
               </div>
 
-              <a href="register.html" class="w-full py-3 text-xs font-black rounded-xl btn-primary text-center block shadow-md">
+              <a href="{{ route('login') }}" class="w-full py-3 text-xs font-black rounded-xl btn-primary text-center block shadow-md">
                 Start Growth Plan
               </a>
             </div>
@@ -711,7 +711,7 @@
                 </div>
               </div>
 
-              <a href="register.html" class="w-full py-3 text-xs font-bold rounded-xl btn-secondary text-center block">
+              <a href="{{ route('login') }}" class="w-full py-3 text-xs font-bold rounded-xl btn-secondary text-center block">
                 Start Agency Trial
               </a>
             </div>
@@ -844,10 +844,10 @@
           </div>
 
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10 pt-2">
-            <a href="register.html" class="w-full sm:w-auto px-8 py-3.5 text-xs font-black rounded-xl bg-slate-950 text-white hover:bg-slate-900 transition-all shadow-lg">
+            <a href="{{ route('register') }}" class="w-full sm:w-auto px-8 py-3.5 text-xs font-black rounded-xl bg-slate-950 text-white hover:bg-slate-900 transition-all shadow-lg">
               Create Business Account
             </a>
-            <a href="app.html" class="w-full sm:w-auto px-8 py-3.5 text-xs font-black rounded-xl bg-white/20 text-white hover:bg-white/30 backdrop-blur-md transition-all">
+            <a href="{{ route('dashboard') }}" class="w-full sm:w-auto px-8 py-3.5 text-xs font-black rounded-xl bg-white/20 text-white hover:bg-white/30 backdrop-blur-md transition-all">
               Launch Live Portal
             </a>
           </div>
