@@ -81,7 +81,7 @@
             Login
           </a>
 
-          <a href="register.html" class="hidden sm:inline-flex px-2.5 sm:px-3 py-2 text-xs font-extrabold rounded-xl border border-[var(--border-color)] text-[var(--text-main)] hover:bg-[var(--primary-light)] transition-colors">
+          <a href="{{ route('register') }}" class="hidden sm:inline-flex px-2.5 sm:px-3 py-2 text-xs font-extrabold rounded-xl border border-[var(--border-color)] text-[var(--text-main)] hover:bg-[var(--primary-light)] transition-colors">
             Register
           </a>
 

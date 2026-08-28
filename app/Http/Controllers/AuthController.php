@@ -38,12 +38,14 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:100',
+            'company_name' => 'nullable|string|max:150',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
         ]);
 
         $user = User::create([
             'name' => $validated['name'],
+            'company_name' => $validated['company_name'] ?? null,
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
             'role' => 'admin',

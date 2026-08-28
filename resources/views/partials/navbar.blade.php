@@ -43,11 +43,11 @@
     <!-- User Avatar & Actions -->
     <div class="flex items-center gap-2.5 pl-2 border-l border-[var(--border-color)]">
       <div id="user-avatar" class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-500 to-teal-400 text-slate-950 font-black text-xs flex items-center justify-center">
-        CL
+        {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
       </div>
       <div class="hidden xl:block">
-        <p id="user-name-display" class="text-xs font-bold leading-none text-[var(--text-main)]">Clavio Workspace</p>
-        <p id="user-company-display" class="text-[10px] text-[var(--text-muted)] mt-0.5">Admin Account</p>
+        <p id="user-name-display" class="text-xs font-bold leading-none text-[var(--text-main)]">{{ auth()->user()->name }}</p>
+        <p id="user-company-display" class="text-[10px] text-[var(--text-muted)] mt-0.5">{{ auth()->user()->company_name ?? 'Admin Account' }}</p>
       </div>
       <form action="{{ route('logout') }}" method="POST">
       @csrf
