@@ -17,10 +17,12 @@ class FileController extends Controller
             $query->where('client_id', $request->client_id);
         }
 
-        $files = $query->get();
+        $files = $query->with(['client', 'project'])->latest()->get();
 
         // Group by client
-        $grouped = $files->groupBy('client_id');
+        $grouped = $files->groupBy('client_id')->map(function ($clientFiles) {
+            return $clientFiles->groupBy(fn ($f) => $f->project_id ?: 'none');
+        });
 
         // For the filter dropdown
         $clients = auth()->user()->clients()->orderBy('name')->get();
@@ -28,17 +30,28 @@ class FileController extends Controller
         return view('admin.files.index', compact('files', 'grouped', 'clients'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         $clients = auth()->user()->clients()->where('status', 'active')->get();
 
-        return view('admin.files.create', compact('clients'));
+        $projects = \App\Models\Project::forUser(auth()->user())
+        ->orderBy('title')
+        ->get();
+
+        $targetProject = null;
+        if ($request->filled('project_id')) {
+            $targetProject = \App\Models\Project::forUser(auth()->user())
+                ->find($request->project_id);
+        }
+
+        return view('admin.files.create', compact('clients','projects','targetProject'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'client_id' => 'required|exists:clients,id',
+            'project_id' => 'nullable|exists:projects,id',
             'file' => 'required|file|mimes:pdf,doc,docx,png,jpg,jpeg,zip|max:10240', // 10MB max
         ]);
 
@@ -51,6 +64,7 @@ class FileController extends Controller
 
         $client->files()->create([
             'filename' => $uuidName,
+            'project_id' => $validated['project_id'] ?? null,
             'original_name' => $uploaded->getClientOriginalName(),
             'category' => 'other',
             'size' => $uploaded->getSize(),

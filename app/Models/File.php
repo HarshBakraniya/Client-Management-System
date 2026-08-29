@@ -33,7 +33,7 @@ class File extends Model
 
     public function project()
     {
-        return $this->belongsTo(Project::class)->nullable();
+        return $this->belongsTo(Project::class);
     }
 
     public function uploadedBy()
