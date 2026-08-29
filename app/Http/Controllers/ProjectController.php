@@ -46,6 +46,8 @@ class ProjectController extends Controller
             'client_id' => 'required|exists:clients,id',
             'title' => 'required|string|max:200',
             'description' => 'nullable|string',
+            'start_date' => 'required|date',
+            'expected_end_date' => 'required|date|after_or_equal:start_date',
             'status' => 'required|in:active,on_hold,completed',
         ]);
 
@@ -72,6 +74,8 @@ class ProjectController extends Controller
             'client_id' => 'required|exists:clients,id',
             'title' => 'required|string|max:200',
             'description' => 'nullable|string',
+            'start_date' => 'required|date',
+            'expected_end_date' => 'required|date|after_or_equal:start_date',
             'status' => 'required|in:active,on_hold,completed',
         ]);
 

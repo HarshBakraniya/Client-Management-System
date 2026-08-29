@@ -49,7 +49,7 @@
                     </label>
                     <input type="date"
                         name="start_date"
-                        value="{{ old('start_date') }}"
+                        value="{{ old('start_date', now()->format('Y-m-d')) }}"
                         class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-mono">
                     @error('start_date')
                         <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
@@ -61,10 +61,10 @@
                         Expected End Date
                     </label>
                     <input type="date"
-                        name="end_date"
-                        value="{{ old('end_date') }}"
+                        name="expected_end_date"
+                        value="{{ old('expected_end_date', now()->addDays(90)->format('Y-m-d')) }}"
                         class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-mono">
-                    @error('end_date')
+                    @error('expected_end_date')
                         <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
                     @enderror
                 </div>

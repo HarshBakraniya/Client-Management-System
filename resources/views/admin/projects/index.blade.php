@@ -214,11 +214,33 @@
 
                       </div>
 
+                    <!-- Start & Expected End Date -->
+                    <div class="grid grid-cols-2 gap-2 pt-1">
 
+                        <div>
+                            <span class="text-[9px] font-extrabold text-[var(--text-muted)] uppercase tracking-wider block">
+                                Start Date
+                            </span>
+                            <span class="text-xs font-bold text-[var(--text-main)]">
+                                {{ $project->start_date ? $project->start_date->format('M d, Y') : '—' }}
+                            </span>
+                        </div>
+
+                        <div>
+                            <span class="text-[9px] font-extrabold text-[var(--text-muted)] uppercase tracking-wider block">
+                                Expected End
+                            </span>
+                            <span class="text-xs font-bold text-[var(--text-main)]">
+                                {{ $project->expected_end_date ? $project->expected_end_date->format('M d, Y') : '—' }}
+                            </span>
+                        </div>
+
+                    </div>
+                      
                       <!-- Description -->
                       @if($project->description)
 
-                          <p class="text-xs text-[var(--text-muted)] line-clamp-3 leading-relaxed break-words">
+                          <p class="text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed break-words">
                               {{ $project->description }}
                           </p>
 

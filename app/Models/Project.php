@@ -13,7 +13,14 @@ class Project extends Model
         'client_id',
         'title',
         'description',
+        'start_date',
+        'expected_end_date',
         'status',
+    ];
+
+    protected $casts = [
+    'start_date' => 'date',
+    'expected_end_date' => 'date',
     ];
 
     // Relationships

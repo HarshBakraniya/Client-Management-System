@@ -121,7 +121,7 @@
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--text-muted)]">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </div>
-                <input id="reg-password" name="password" type="password" required minlength="6" placeholder="At least 6 chars" class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl clavio-input placeholder-[var(--text-muted)] font-medium" />
+                <input id="reg-password" name="password" type="password" required minlength="6" placeholder="At least 8 chars" class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl clavio-input placeholder-[var(--text-muted)] font-medium" />
               </div>
             </div>
 
