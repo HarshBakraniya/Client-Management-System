@@ -17,10 +17,12 @@ class FileController extends Controller
             $query->where('client_id', $request->client_id);
         }
 
-        $files = $query->get();
+        $files = $query->with(['client', 'project'])->latest()->get();
 
         // Group by client
-        $grouped = $files->groupBy('client_id');
+        $grouped = $files->groupBy('client_id')->map(function ($clientFiles) {
+            return $clientFiles->groupBy(fn ($f) => $f->project_id ?: 'none');
+        });
 
         // For the filter dropdown
         $clients = auth()->user()->clients()->orderBy('name')->get();

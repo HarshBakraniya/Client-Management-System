@@ -129,6 +129,18 @@ body {
   color: var(--primary-text);
 }
 
+/* Date input calendar icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+  filter: invert(1); /* makes dark icon white */
+}
+
+/* Optional: slightly softer white */
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.85;
+}
+
 /* Print Invoice Styling */
 @media print {
   body * {

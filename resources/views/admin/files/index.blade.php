@@ -54,32 +54,43 @@
 
     {{-- Files List (Grouped by Client) --}}
     <div class="space-y-6">
-        @forelse($grouped as $clientId => $clientFiles)
+        @forelse($grouped as $clientId => $projectsGroup)
             @php
-                $client = $clientFiles->first()->client;
+                $client = $projectsGroup->flatten()->first()->client;
             @endphp
 
             <div class="clavio-card overflow-hidden space-y-3 p-5">
                 {{-- Client Header --}}
                 <div class="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
                     <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-lg bg-[var(--primary-light)] text-[var(--primary-text)] font-bold flex items-center justify-center text-xs">
-                            📁
-                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-[var(--primary-light)] text-[var(--primary-text)] font-bold flex items-center justify-center text-xs">📁</div>
                         <div>
                             <h3 class="text-sm font-black text-[var(--text-main)]">
-                                {{ $client->company ? $client->company . ' (' . $client->name . ')' : $client->name }}
+                                {{ $client->company ? $client->company.' ('.$client->name.')' : $client->name }}
                             </h3>
                             <p class="text-[11px] text-[var(--text-muted)]">
-                                {{ $clientFiles->count() }} document(s)
+                                {{ $projectsGroup->flatten()->count() }} document(s)
                             </p>
                         </div>
                     </div>
-
                     <a href="{{ route('files.create', ['client_id' => $clientId, 'return_url' => url()->full()]) }}"
-                       class="px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)]">
+                    class="px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[var(--border-color)] text-[var(--primary-text)] hover:bg-[var(--primary-light)]">
                         + Add File
                     </a>
+                </div>
+
+                {{-- Projects inside client --}}
+        @foreach($projectsGroup as $projectKey => $projectFiles)
+            @php
+                $project = $projectKey !== 'none' ? $projectFiles->first()->project : null;
+            @endphp
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
+                        {{ $project?->title ?? 'General / No Project' }}
+                        <span class="font-mono text-[10px] ml-1">({{ $projectFiles->count() }})</span>
+                    </p>
                 </div>
 
                 {{-- Files --}}

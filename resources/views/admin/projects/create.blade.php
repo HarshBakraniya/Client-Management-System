@@ -42,6 +42,34 @@
             @error('title')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">
+                        Start Date
+                    </label>
+                    <input type="date"
+                        name="start_date"
+                        value="{{ old('start_date') }}"
+                        class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-mono">
+                    @error('start_date')
+                        <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">
+                        Expected End Date
+                    </label>
+                    <input type="date"
+                        name="end_date"
+                        value="{{ old('end_date') }}"
+                        class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-mono">
+                    @error('end_date')
+                        <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
             <div>
             <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">Short Description (Optional)</label>
             <textarea name="description" id="proj-desc" rows="3" placeholder="Brief scope summary or engagement deliverables..." class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input">{{ old('description') }}</textarea>
