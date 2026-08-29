@@ -80,66 +80,68 @@
                 </div>
 
                 {{-- Projects inside client --}}
-        @foreach($projectsGroup as $projectKey => $projectFiles)
-            @php
-                $project = $projectKey !== 'none' ? $projectFiles->first()->project : null;
-            @endphp
+                @foreach($projectsGroup as $projectKey => $projectFiles)
+                    @php
+                        $project = $projectKey !== 'none' ? $projectFiles->first()->project : null;
+                    @endphp
 
-            <div class="space-y-2">
-                <div class="flex items-center justify-between px-1">
-                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
-                        {{ $project?->title ?? 'General / No Project' }}
-                        <span class="font-mono text-[10px] ml-1">({{ $projectFiles->count() }})</span>
-                    </p>
-                </div>
-
-                {{-- Files --}}
-                <div class="divide-y divide-[var(--border-color)]">
-                    @foreach($clientFiles as $file)
-                        @php
-                            $extension = strtoupper(pathinfo($file->original_name, PATHINFO_EXTENSION) ?: 'FILE');
-                            $sizeInMb  = number_format($file->size / 1024 / 1024, 2) . ' MB';
-                        @endphp
-
-                        <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg-main)] px-2 rounded-lg transition-colors">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2 py-1 text-[10px] font-mono font-bold uppercase rounded bg-slate-500/10 text-slate-500 border border-slate-500/20">
-                                    {{ $extension }}
-                                </span>
-                                <div>
-                                    <p class="text-xs font-extrabold text-[var(--text-main)]">
-                                        {{ $file->original_name }}
-                                    </p>
-                                    <p class="text-[10px] text-[var(--text-muted)]">
-                                        {{ $sizeInMb }}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-3 text-xs text-[var(--text-muted)]">
-                                <span class="font-mono text-[11px]">
-                                    Uploaded {{ $file->created_at->format('Y-m-d') }}
-                                </span>
-
-                                <a href="{{ route('files.download', $file) }}"
-                                   class="text-[var(--primary-text)] font-bold hover:underline text-[11px]">
-                                    Download
-                                </a>
-
-                                <form action="{{ route('files.destroy', $file) }}"
-                                      method="POST"
-                                      class="inline"
-                                      onsubmit="return openDeleteModal(event, this, '{{ $file->original_name }}')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-rose-500 font-bold hover:underline text-[11px]">
-                                        Delete
-                                    </button>
-                                </form>
-                            </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between px-1">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
+                                {{ $project?->title ?? 'General / No Project' }}
+                                <span class="font-mono text-[10px] ml-1">({{ $projectFiles->count() }})</span>
+                            </p>
                         </div>
-                    @endforeach
-                </div>
+
+                        {{-- Files --}}
+                        <div class="divide-y divide-[var(--border-color)]">
+                            @foreach($projectFiles as $file)
+                                @php
+                                    $extension = strtoupper(pathinfo($file->original_name, PATHINFO_EXTENSION) ?: 'FILE');
+                                    $sizeInMb  = number_format($file->size / 1024 / 1024, 2) . ' MB';
+                                @endphp
+
+                                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg-main)] px-2 rounded-lg transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <span class="px-2 py-1 text-[10px] font-mono font-bold uppercase rounded bg-slate-500/10 text-slate-500 border border-slate-500/20">
+                                            {{ $extension }}
+                                        </span>
+                                        <div>
+                                            <p class="text-xs font-extrabold text-[var(--text-main)]">
+                                                {{ $file->original_name }}
+                                            </p>
+                                            <p class="text-[10px] text-[var(--text-muted)]">
+                                                {{ $sizeInMb }}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center gap-3 text-xs text-[var(--text-muted)]">
+                                        <span class="font-mono text-[11px]">
+                                            Uploaded {{ $file->created_at->format('Y-m-d') }}
+                                        </span>
+
+                                        <a href="{{ route('files.download', $file) }}"
+                                        class="text-[var(--primary-text)] font-bold hover:underline text-[11px]">
+                                            Download
+                                        </a>
+
+                                        <form action="{{ route('files.destroy', $file) }}"
+                                            method="POST"
+                                            class="inline"
+                                            onsubmit="return openDeleteModal(event, this, '{{ $file->original_name }}')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-rose-500 font-bold hover:underline text-[11px]">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
             </div>
         @empty
             <div class="clavio-card p-10 text-center space-y-3">

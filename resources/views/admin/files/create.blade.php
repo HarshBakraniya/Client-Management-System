@@ -36,6 +36,28 @@
                 @enderror
             </div>
 
+            <div>
+                <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">
+                    Project (optional)
+                </label>
+
+                @if(!empty($targetProject))
+                    <input type="text"
+                        value="{{ $targetProject->title }}"
+                        readonly
+                        disabled
+                        class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold opacity-60 cursor-not-allowed">
+                    <input type="hidden" name="project_id" value="{{ $targetProject->id }}">
+                @else
+                    <select id="file-project"
+                            name="project_id"
+                            data-current-project="{{ old('project_id', request('project_id')) }}"
+                            class="w-full px-3.5 py-2.5 text-xs rounded-xl clavio-input font-bold">
+                        <option value="">-- None / General Engagement --</option>
+                    </select>
+                @endif
+            </div>
+
             {{-- Display Title (optional – you can remove if not needed) --}}
             <div>
                 <label class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-1">
@@ -99,3 +121,37 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const allProjects = @json($projects ?? []);
+        const clientSelect = document.getElementById('file-client') || document.querySelector('select[name="client_id"]');
+        const projectSelect = document.getElementById('file-project');
+
+        if (!clientSelect || !projectSelect) return;
+
+        const currentProjectId = projectSelect.dataset.currentProject || '';
+
+        function populateProjects() {
+            const clientId = clientSelect.value;
+            const list = allProjects.filter(p => String(p.client_id) === String(clientId));
+
+            let html = '<option value="">-- None / General Engagement --</option>';
+            list.forEach(p => {
+                const selected = String(p.id) === String(currentProjectId) ? 'selected' : '';
+                html += `<option value="${p.id}" ${selected}>${p.title}${p.status ? ' (' + p.status + ')' : ''}</option>`;
+            });
+
+            projectSelect.innerHTML = html;
+
+            if (currentProjectId) {
+                projectSelect.value = currentProjectId;
+            }
+        }
+
+        clientSelect.addEventListener('change', populateProjects);
+        populateProjects();
+    });
+</script>
+@endpush
