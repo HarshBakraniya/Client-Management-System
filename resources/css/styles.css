@@ -129,14 +129,21 @@ body {
   color: var(--primary-text);
 }
 
-/* Date input calendar icon */
+/* Light theme – dark calendar icon */
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
   opacity: 1;
-  filter: invert(1); /* makes dark icon white */
+  filter: none;
 }
 
-/* Optional: slightly softer white */
+/* Dark theme – white calendar icon */
+html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+  filter: invert(1);
+}
+
+/* Hover */
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
   opacity: 0.85;
 }
