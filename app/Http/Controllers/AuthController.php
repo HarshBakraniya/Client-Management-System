@@ -67,7 +67,7 @@ class AuthController extends Controller
             return redirect()->route('register');
         }
 
-        return view('auth.verify', ['demoCode' => $pending['code']]);
+        return view('auth.verify', ['demoCode' => $pending['code'], 'expiresAt' => $pending['expires_at']]);
     }
 
     public function verifyCode(Request $request)

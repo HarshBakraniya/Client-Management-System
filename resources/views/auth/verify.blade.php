@@ -65,7 +65,7 @@
 
                 <p class="text-[11px] text-center text-[var(--text-muted)]">
                     Didn’t get a code?
-                    <a href="{{ url()->previous() }}" class="font-bold text-[var(--primary-text)] hover:underline">
+                    <a href="{{ route('register') }}" class="font-bold text-[var(--primary-text)] hover:underline">
                         Go back
                     </a>
                 </p>
@@ -87,48 +87,51 @@
         }, 30000);
 
         (function () {
-            let remaining = 90; // seconds
+            const expiresAt = Number(@json($expiresAt ?? 0));
             const el = document.getElementById('code-timer');
             const input = document.querySelector('input[name="code"]');
             const submitBtn = document.querySelector('form button[type="submit"]');
 
-            function render() {
-                if (!el) return;
+            function getRemaining() {
+                if (!expiresAt) return 0;
+                return Math.max(0, expiresAt - Math.floor(Date.now() / 1000));
+            }
 
-                if (remaining > 0) {
-                    el.textContent = 'Code valid for ' + remaining + 's';
-                    el.classList.remove('text-rose-500');
-                } else {
+            function setExpiredUI() {
+                if (el) {
                     el.textContent = 'Code expired';
                     el.classList.add('text-rose-500');
-
-                    if (input) {
-                        input.disabled = true;
-                        input.classList.add('opacity-60', 'cursor-not-allowed');
-                    }
-                    if (submitBtn) {
-                        submitBtn.disabled = true;
-                        submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
-                    }
+                }
+                if (input) {
+                    input.disabled = true;
+                    input.classList.add('opacity-60', 'cursor-not-allowed');
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
                 }
             }
 
-            render();
+            function render() {
+                const remaining = getRemaining();
+
+                if (remaining <= 0) {
+                    setExpiredUI();
+                    return false;
+                }
+
+                if (el) {
+                    el.textContent = 'Code valid for ' + remaining + 's';
+                    el.classList.remove('text-rose-500');
+                }
+                return true;
+            }
+
+            if (!render()) return;
 
             const interval = setInterval(function () {
-                remaining -= 1;
-                render();
-                if (remaining <= 0) clearInterval(interval);
+                if (!render()) clearInterval(interval);
             }, 1000);
-
-            // optional: hide demo code after 30s (your existing logic)
-            setTimeout(function () {
-                const alertBox = document.getElementById('demo-code-alert');
-                if (!alertBox) return;
-                alertBox.style.transition = 'opacity 0.35s ease';
-                alertBox.style.opacity = '0';
-                setTimeout(() => alertBox.remove(), 350);
-            }, 30000);
         })();
     </script>
 </body>
