@@ -65,8 +65,8 @@
 
         <!-- Alert Error Container -->
         @if ($errors->any())
-            <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-700">
-                <ul class="list-disc list-inside">
+            <div class="mb-4 px-4 py-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-bold">
+                <ul class="list-disc list-inside space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
