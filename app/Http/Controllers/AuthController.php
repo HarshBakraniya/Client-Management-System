@@ -22,7 +22,17 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
+            if (auth()->user()->account_status === 'suspended') {
+                Auth::logout();
+                return back()->withErrors(['email' => 'This account has been suspended. Contact support.']);
+            }
+
             $request->session()->regenerate();
+
+            if (auth()->user()->role === 'superadmin') {
+                return redirect('/superadmin/dashboard');
+            }
+
             return redirect()->intended('/dashboard');
         }
 

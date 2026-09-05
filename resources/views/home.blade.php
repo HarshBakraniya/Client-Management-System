@@ -91,7 +91,7 @@
             Register
           </a>
 
-          <a href="{{ route('dashboard') }}" class="px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-black rounded-xl btn-primary flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-cyan-500/15 hover:shadow-cyan-500/25 transition-all">
+          <a href="{{ auth()->user()->role === 'superadmin' ? route('superadmin.dashboard') : route('dashboard') }}" class="px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-black rounded-xl btn-primary flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-cyan-500/15 hover:shadow-cyan-500/25 transition-all">
             <span>Dashboard</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>

@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        $middleware->alias([
+        'verified.custom' => \App\Http\Middleware\EnsureEmailIsVerified::class,
+        'superadmin' => \App\Http\Middleware\EnsureIsSuperAdmin::class,
+    ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

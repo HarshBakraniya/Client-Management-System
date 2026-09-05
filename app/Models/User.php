@@ -15,6 +15,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'plan',
+        'account_status',
     ];
 
     protected $hidden = [
@@ -36,4 +38,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Client::class);
     }
+
+    public function supportTickets()
+    {
+        return $this->hasMany(SupportTicket::class);
+    }
+
 }
