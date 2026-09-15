@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\SupportTicket;
 use App\Models\User;
+use App\Models\SupportTicket;
+use App\Models\SubscriptionRequest;
 use Illuminate\Http\Request;
 
 class SuperAdminController extends Controller
@@ -17,7 +18,9 @@ class SuperAdminController extends Controller
 
         $openTicketCount = SupportTicket::where('status', 'open')->count();
 
-        return view('superadmin.dashboard', compact('users', 'openTicketCount'));
+        $pendingSubCount = SubscriptionRequest::where('status', 'pending')->count();
+
+        return view('superadmin.dashboard', compact('users', 'openTicketCount', 'pendingSubCount'));
     }
 
     public function suspend(User $user)
@@ -51,5 +54,26 @@ class SuperAdminController extends Controller
         $ticket->update(['admin_reply' => $request->admin_reply, 'status' => 'resolved']);
         return back()->with('success', 'Reply sent.');
     }
+
+    public function subscriptionRequests()
+    {
+        $requests = SubscriptionRequest::with('user')->where('status', 'pending')->latest()->get();
+        return view('superadmin.subscriptions', compact('requests'));
+    }
+
+    public function approveSubscription(SubscriptionRequest $subRequest)
+    {
+        $subRequest->user->update(['plan' => $subRequest->requested_plan]);
+        $subRequest->update(['status' => 'approved']);
+
+        return back()->with('success', 'Subscription approved and plan updated.');
+    }
+
+    public function rejectSubscription(SubscriptionRequest $subRequest)
+    {
+        $subRequest->update(['status' => 'rejected']);
+        return back()->with('success', 'Request rejected.');
+    }
+
 }
 

@@ -9,6 +9,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\SupportTicketController;
+use App\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -36,6 +37,9 @@ Route::middleware(['auth', 'superadmin'])->prefix('superadmin')->group(function 
     Route::put('/users/{user}/plan', [SuperAdminController::class, 'updatePlan'])->name('superadmin.plan');
     Route::get('/tickets', [SuperAdminController::class, 'tickets'])->name('superadmin.tickets');
     Route::post('/tickets/{ticket}/respond', [SuperAdminController::class, 'respondTicket'])->name('superadmin.tickets.respond');
+    Route::get('/subscriptions', [SuperAdminController::class, 'subscriptionRequests'])->name('superadmin.subscriptions');
+    Route::post('/subscriptions/{subRequest}/approve', [SuperAdminController::class, 'approveSubscription'])->name('superadmin.subscriptions.approve');
+    Route::post('/subscriptions/{subRequest}/reject', [SuperAdminController::class, 'rejectSubscription'])->name('superadmin.subscriptions.reject');
 });
 
 Route::middleware('auth')->group(function () {
@@ -95,5 +99,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/files', [FileController::class, 'store'])->name('files.store');
     Route::get('/files/{file}/download', [FileController::class, 'download'])->name('files.download');
     Route::delete('/files/{file}', [FileController::class, 'destroy'])->name('files.destroy');
+
+    // Subscription routes
+    Route::get('/subscription', [SubscriptionController::class, 'show'])->name('subscription.show');
+    Route::post('/subscription', [SubscriptionController::class, 'store'])->name('subscription.store');
 
 });

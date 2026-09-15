@@ -44,4 +44,9 @@ class User extends Authenticatable
         return $this->hasMany(SupportTicket::class);
     }
 
+    public function subscriptionRequests()
+    {
+        return $this->hasMany(SubscriptionRequest::class);
+    }
+
 }

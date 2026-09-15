@@ -102,6 +102,14 @@
 
   <!-- Sidebar Bottom Footer -->
   <div class="pt-4 border-t border-[var(--border-color)] space-y-1">
+    <a href="{{ route('support.index') }}"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+        {{ request()->routeIs('support.*') ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm' : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+        <span class="{{ request()->routeIs('support.*') ? 'text-cyan-400' : '' }} shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+        </span>
+        <span>Help & Support</span>
+    </a>
     <a href="{{ route('settings') }}"
       class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
       {{ request()->routeIs('settings')
