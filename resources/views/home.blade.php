@@ -638,7 +638,7 @@
                   </div>
                 </div>
               </div>
-
+              
               <a href="{{ route('register') }}" class="w-full py-3 text-xs font-bold rounded-xl btn-secondary text-center block">
                 Get Started Free
               </a>
@@ -681,10 +681,15 @@
                   </div>
                 </div>
               </div>
-
+              @auth
+              <a href="{{ route('subscription.show') }}" class="w-full py-3 text-xs font-black rounded-xl btn-primary text-center block shadow-md">
+                Start Growth Plan
+              </a>
+              @else  
               <a href="{{ route('login') }}" class="w-full py-3 text-xs font-black rounded-xl btn-primary text-center block shadow-md">
                 Start Growth Plan
               </a>
+              @endauth
             </div>
 
             <!-- Agency Plan -->
@@ -716,10 +721,15 @@
                   </div>
                 </div>
               </div>
-
-              <a href="{{ route('login') }}" class="w-full py-3 text-xs font-bold rounded-xl btn-secondary text-center block">
+              @auth
+                <a href="{{ route('subscription.show') }}" class="w-full py-3 text-xs font-bold rounded-xl btn-secondary text-center block">
                 Start Agency Trial
-              </a>
+                </a>
+              @else
+                <a href="{{ route('login') }}" class="w-full py-3 text-xs font-bold rounded-xl btn-secondary text-center block">
+                  Start Agency Trial
+                </a>
+              @endauth
             </div>
           </div>
         </div>

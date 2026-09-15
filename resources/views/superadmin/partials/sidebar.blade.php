@@ -41,7 +41,18 @@
         </span>
         <span>Dashboard</span>
       </a>
-
+      <a href="{{ route('superadmin.tickets') }}"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+        {{ request()->routeIs('superadmin.tickets')
+            ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm'
+            : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+        <span class="{{ request()->routeIs('superadmin.tickets') ? 'text-cyan-400' : '' }} shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span>            
+            Support Tickets
+        </span>
+      </a>
     </nav>
   </div>
 

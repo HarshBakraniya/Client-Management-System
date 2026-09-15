@@ -16,7 +16,7 @@
     </div>
 
     @if(session('success'))
-        <div class="clavio-card p-4 rounded-xl text-sm text-emerald-600 border border-emerald-500/30 bg-emerald-500/10">
+        <div id="success-message" class="px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
             {{ session('success') }}
         </div>
     @endif
@@ -66,4 +66,17 @@
         @endforelse
     </div>
 </div>
+<script>
+    setTimeout(function () {
+        const message = document.getElementById('success-message');
+
+        if (message) {
+            message.style.opacity = '0';
+
+            setTimeout(function () {
+                message.remove();
+            }, 200);
+        }
+    }, 2000);
+</script>
 @endsection

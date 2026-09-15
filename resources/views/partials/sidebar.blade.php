@@ -102,6 +102,17 @@
 
   <!-- Sidebar Bottom Footer -->
   <div class="pt-4 border-t border-[var(--border-color)] space-y-1">
+    <a href="{{ route('subscription.show') }}"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
+        {{ request()->routeIs('subscription.*') ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm' : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
+        <span class="{{ request()->routeIs('subscription.*') ? 'text-cyan-400' : '' }} shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 15 8.5-8.5a2.12 2.12 0 0 0-3-3L9 12v3h3z"/><path d="M16 5l3 3"/><path d="M9 12v3h3"/><path d="M3 21h18"/></svg>
+        </span>
+        <span>Upgrade Plan</span>
+        @if(auth()->user()->plan !== 'agency')
+            <span class="ml-auto px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[9px] font-black uppercase">{{ auth()->user()->plan }}</span>
+        @endif
+    </a>
     <a href="{{ route('support.index') }}"
         class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left border
         {{ request()->routeIs('support.*') ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400 font-bold shadow-sm' : 'border-transparent text-[var(--text-muted)] font-semibold hover:text-[var(--text-main)] hover:bg-[var(--primary-light)]' }}">
