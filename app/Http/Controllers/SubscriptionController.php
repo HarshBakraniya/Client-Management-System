@@ -17,12 +17,15 @@ class SubscriptionController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'requested_plan' => 'required|in:growth,agency',
+            'plan_choice' => 'required|in:growth_monthly,growth_yearly,agency_monthly,agency_yearly',
             'payment_reference' => 'required|string|max:100',
         ]);
 
+        [$plan, $cycle] = explode('_', $validated['plan_choice']);
+
         auth()->user()->subscriptionRequests()->create([
-            'requested_plan' => $validated['requested_plan'],
+            'requested_plan' => $plan,
+            'billing_cycle' => $cycle,
             'payment_reference' => $validated['payment_reference'],
             'status' => 'pending',
         ]);
