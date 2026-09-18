@@ -63,8 +63,18 @@ class SuperAdminController extends Controller
 
     public function approveSubscription(SubscriptionRequest $subRequest)
     {
-        $subRequest->user->update(['plan' => $subRequest->requested_plan]);
+        $subRequest->user->update([
+            'plan' => $subRequest->requested_plan,
+            'billing_cycle' => $subRequest->billing_cycle,
+        ]);
         $subRequest->update(['status' => 'approved']);
+
+        if ($subRequest->supportTicket) {
+            $subRequest->supportTicket->update([
+                'admin_reply' => "Your upgrade to the " . ucfirst($subRequest->requested_plan) . " (" . ucfirst($subRequest->billing_cycle) . ") plan has been approved and is now active. Thank you!",
+                'status' => 'resolved',
+            ]);
+        }
 
         return back()->with('success', 'Subscription approved and plan updated.');
     }
@@ -72,8 +82,17 @@ class SuperAdminController extends Controller
     public function rejectSubscription(SubscriptionRequest $subRequest)
     {
         $subRequest->update(['status' => 'rejected']);
+
+        if ($subRequest->supportTicket) {
+            $subRequest->supportTicket->update([
+                'admin_reply' => "We were unable to verify your payment reference for the " . ucfirst($subRequest->requested_plan) . " (" . ucfirst($subRequest->billing_cycle) . ") plan. Please submit a new request with a valid reference, or contact support.",
+                'status' => 'resolved',
+            ]);
+        }
+
         return back()->with('success', 'Request rejected.');
     }
+
 
 }
 

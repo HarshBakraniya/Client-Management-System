@@ -12,5 +12,10 @@ class SupportTicket extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function subscriptionRequest()
+    {
+        return $this->hasOne(SubscriptionRequest::class);
+    }
 }
 

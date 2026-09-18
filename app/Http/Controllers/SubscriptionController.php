@@ -23,14 +23,22 @@ class SubscriptionController extends Controller
 
         [$plan, $cycle] = explode('_', $validated['plan_choice']);
 
+        $ticket = auth()->user()->supportTickets()->create([
+            'subject' => 'Subscription Upgrade Request: ' . ucfirst($plan) . ' (' . ucfirst($cycle) . ')',
+            'message' => "Requested plan: " . ucfirst($plan) . "\nBilling cycle: " . ucfirst($cycle) . "\nPayment reference: {$validated['payment_reference']}\n\nThis request is awaiting approval.",
+            'status' => 'open',
+        ]);
+
         auth()->user()->subscriptionRequests()->create([
             'requested_plan' => $plan,
             'billing_cycle' => $cycle,
             'payment_reference' => $validated['payment_reference'],
             'status' => 'pending',
+            'support_ticket_id' => $ticket->id,
         ]);
 
         return redirect()->route('subscription.show')->with('success', 'Your upgrade request has been submitted and is awaiting approval.');
     }
+
 
 }
